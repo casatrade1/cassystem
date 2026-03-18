@@ -16,14 +16,10 @@ function registerApprPages(app, { apprPagesPath, pool }) {
     }
   });
   app.get("/appr/signup", (req, res) => {
-    if (req.session.user) {
-      res.redirect("/appr");
-    } else {
-      res.sendFile(path.join(apprPagesPath, "signup.html"));
-    }
+    res.redirect("/appr");
   });
   app.get("/appr/request", (req, res) => {
-    res.sendFile(path.join(apprPagesPath, "request.html"));
+    res.redirect("/appr/repair");
   });
   app.get("/appr/request-repair/:certificateNumber", (req, res) => {
     res.sendFile(path.join(apprPagesPath, "request-repair.html"));
@@ -81,7 +77,7 @@ function registerApprPages(app, { apprPagesPath, pool }) {
     res.sendFile(path.join(apprPagesPath, "repair.html"));
   });
   app.get("/appr/authenticity", (req, res) => {
-    res.sendFile(path.join(apprPagesPath, "authenticity.html"));
+    res.redirect("/appr/repair");
   });
   app.get("/appr/issue/:appraisalId", (req, res) => {
     res.sendFile(path.join(apprPagesPath, "issue.html"));
@@ -108,4 +104,3 @@ function registerApprPages(app, { apprPagesPath, pool }) {
 module.exports = {
   registerApprPages,
 };
-

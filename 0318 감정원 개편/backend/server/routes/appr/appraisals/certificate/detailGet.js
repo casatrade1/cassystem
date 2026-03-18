@@ -1,6 +1,10 @@
 const express = require("express");
 
-const { pool, isAuthenticated } = require("../shared");
+const {
+  pool,
+  isAuthenticated,
+  sanitizeDisplayModelName,
+} = require("../shared");
 
 const router = express.Router();
 
@@ -34,6 +38,10 @@ router.get(
       }
 
       const appraisal = rows[0];
+      appraisal.model_name = sanitizeDisplayModelName(
+        appraisal.brand,
+        appraisal.model_name,
+      );
 
       // JSON 데이터 파싱
       if (appraisal.images) {

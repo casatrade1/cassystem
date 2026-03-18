@@ -1,7 +1,7 @@
 const express = require("express");
 const router = express.Router();
 
-const { pool, isAuthenticated } = require("./shared");
+const { pool, isAuthenticated, sanitizeDisplayModelName } = require("./shared");
 
 // 감정 상세 조회 - GET /api/appr/appraisals/:certificate_number (로그인 필요)
 router.get("/:certificate_number", isAuthenticated, async (req, res) => {
@@ -26,6 +26,10 @@ router.get("/:certificate_number", isAuthenticated, async (req, res) => {
 
     // JSON 데이터 파싱
     const appraisal = rows[0];
+    appraisal.model_name = sanitizeDisplayModelName(
+      appraisal.brand,
+      appraisal.model_name,
+    );
     if (appraisal.components_included) {
       appraisal.components_included = JSON.parse(appraisal.components_included);
     }

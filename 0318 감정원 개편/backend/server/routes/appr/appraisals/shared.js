@@ -6,6 +6,46 @@ const path = require("path");
 const fs = require("fs");
 const { generateCertificateNumber } = require("../../../utils/appr");
 
+function escapeRegExp(text) {
+  return String(text || "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function sanitizeDisplayModelName(brand, modelName) {
+  const safeBrand = (brand || "").toString().trim();
+  let safeModel = (modelName || "").toString();
+
+  safeModel = safeModel.replace(/[□■◆◇]/g, " ").replace(/\s+/g, " ").trim();
+  if (!safeModel) return "";
+
+  safeModel = safeModel.split("/")[0].trim();
+  safeModel = safeModel.split(",")[0].trim();
+
+  if (safeBrand) {
+    const brandPattern = new RegExp(
+      `^(?:${escapeRegExp(safeBrand)}\\s*)+`,
+      "i",
+    );
+    safeModel = safeModel.replace(brandPattern, "").trim();
+
+    const brandWords = safeBrand.split(/\s+/);
+    const brandTail = brandWords[brandWords.length - 1];
+    if (brandTail) {
+      const logoPattern = new RegExp(
+        `\\b${escapeRegExp(brandTail)}\\s+logo\\b.*$`,
+        "i",
+      );
+      safeModel = safeModel.replace(logoPattern, "").trim();
+    }
+  }
+
+  safeModel = safeModel
+    .replace(/\s+/g, " ")
+    .replace(/(\b[^\s]+\b)\s+\1$/i, "$1")
+    .trim();
+
+  return safeModel;
+}
+
 // Multer 설정 - 감정 이미지 저장
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
@@ -45,6 +85,7 @@ module.exports = {
   path,
   fs,
   generateCertificateNumber,
+  sanitizeDisplayModelName,
   storage,
   upload,
 };

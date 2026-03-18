@@ -1,7 +1,7 @@
 const express = require("express");
 const router = express.Router();
 
-const { pool, isAuthenticated } = require("./shared");
+const { pool, isAuthenticated, sanitizeDisplayModelName } = require("./shared");
 
 // 마이페이지 종합 정보 - GET /api/appr/appraisals/my
 router.get("/my", isAuthenticated, async (req, res) => {
@@ -76,6 +76,7 @@ router.get("/my", isAuthenticated, async (req, res) => {
       recent_appraisals: {
         appraisals: appraisals.map((row) => ({
           ...row,
+          model_name: sanitizeDisplayModelName(row.brand, row.model_name),
           representative_image: row.representative_image
             ? JSON.parse(row.representative_image)
             : null,

@@ -295,13 +295,8 @@
 
             <nav class="nav-desktop">
               <a href="/" class="btn-modern">홈</a>
-              <a href="/request" class="btn-modern">감정신청</a>
-              <a href="/result" class="btn-modern">감정번호조회</a>
-              <a href="/mypage" class="btn-modern">마이페이지</a>
-              <a href="/repair" class="btn-modern">까사복원시스템</a>
-              <a href="/authenticity" class="btn-modern">정가품구별법</a>
-              <a href="/signin" class="btn-modern">로그인</a>
-              <a href="/signup" class="btn-modern">회원가입</a>
+              <a href="/appr/result" class="btn-modern">감정번호조회</a>
+              <a href="/appr/repair" class="btn-modern">까사복원시스템</a>
             </nav>
           </div>
 
@@ -340,18 +335,7 @@
         >홈</a
       >
       <a
-        href="/request"
-        style="
-          display: block;
-          padding: 15px 20px;
-          color: #4a5568;
-          text-decoration: none;
-          border-bottom: 1px solid #e2e8f0;
-        "
-        >감정신청</a
-      >
-      <a
-        href="/result"
+        href="/appr/result"
         style="
           display: block;
           padding: 15px 20px;
@@ -362,18 +346,7 @@
         >감정번호조회</a
       >
       <a
-        href="/mypage"
-        style="
-          display: block;
-          padding: 15px 20px;
-          color: #4a5568;
-          text-decoration: none;
-          border-bottom: 1px solid #e2e8f0;
-        "
-        >마이페이지</a
-      >
-      <a
-        href="/repair"
+        href="/appr/repair"
         style="
           display: block;
           padding: 15px 20px;
@@ -382,37 +355,6 @@
           border-bottom: 1px solid #e2e8f0;
         "
         >까사복원시스템</a
-      >
-      <a
-        href="/authenticity"
-        style="
-          display: block;
-          padding: 15px 20px;
-          color: #4a5568;
-          text-decoration: none;
-          border-bottom: 1px solid #e2e8f0;
-        "
-        >정가품구별법</a
-      >
-      <a
-        href="/signin"
-        style="
-          display: block;
-          padding: 15px 20px;
-          color: #4a5568;
-          text-decoration: none;
-        "
-        >로그인</a
-      >
-      <a
-        href="/signup"
-        style="
-          display: block;
-          padding: 15px 20px;
-          color: #4a5568;
-          text-decoration: none;
-        "
-        >회원가입</a
       >
     </div>
 
@@ -519,7 +461,7 @@
                     </p>
                     <div style="display: flex; gap: 15px; flex-wrap: wrap">
                       <a
-                        href="/request"
+                        href="/appr/repair"
                         class="btn-modern"
                         style="
                           padding: 15px 30px;
@@ -530,10 +472,10 @@
                           border-radius: 8px;
                           transition: all 0.3s;
                         ">
-                        감정 신청하기
+                        복원 상담 신청
                       </a>
                       <a
-                        href="/result"
+                        href="/appr/result"
                         class="btn-modern"
                         style="
                           padding: 15px 30px;
@@ -545,7 +487,7 @@
                           border: 1px solid rgba(255, 255, 255, 0.7);
                           transition: all 0.3s;
                         ">
-                        감정서 조회하기
+                        감정번호 조회하기
                       </a>
                     </div>
                   </div>
@@ -641,153 +583,6 @@
           </div>
         </section>
 
-        <!-- 서비스 소개 섹션 -->
-        <section style="padding: 80px 0; background-color: #f8fafc">
-          <div
-            class="container"
-            style="max-width: 1200px; margin: 0 auto; padding: 0 20px">
-            <div
-              style="
-                text-align: center;
-                max-width: 800px;
-                margin: 0 auto 60px auto;
-              ">
-              <h2
-                style="
-                  font-size: 2.25rem;
-                  font-weight: 700;
-                  color: #1a2a3a;
-                  margin-bottom: 20px;
-                ">
-                CAS 명품감정시스템
-              </h2>
-              <p style="color: #4a5568; font-size: 1.1rem; line-height: 1.7">
-                CAS 명품감정시스템의 전문가들은 수십 년의 경험을 바탕으로
-                정확하고 신뢰할 수 있는 감정 서비스를 제공합니다. 까다로운 내부
-                검증 시스템으로 항상 최고 수준의 감정 결과를 보장합니다.
-              </p>
-            </div>
-
-            <div
-              style="
-                display: grid;
-                grid-template-columns: repeat(1, 1fr);
-                gap: 30px;
-              "
-              class="grid-3">
-              <div
-                class="service-card"
-                style="
-                  background-color: #fff;
-                  padding: 40px 30px;
-                  border-radius: 8px;
-                  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
-                  transition: all 0.3s;
-                ">
-                <div
-                  style="
-                    width: 70px;
-                    height: 70px;
-                    background-color: #ebf4ff;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    border-radius: 12px;
-                    margin-bottom: 25px;
-                  ">
-                  <span style="font-size: 1.75rem">🔗</span>
-                </div>
-                <h3
-                  style="
-                    font-size: 1.3rem;
-                    font-weight: 700;
-                    color: #1a2a3a;
-                    margin-bottom: 15px;
-                  ">
-                  퀵링크 감정
-                </h3>
-                <p style="color: #4a5568; line-height: 1.7">
-                  간편한 링크 공유로 빠른 감정 서비스를 제공합니다. 판매자와
-                  구매자 모두가 신뢰할 수 있는 중립적인 감정 결과를 확인하세요.
-                </p>
-              </div>
-
-              <div
-                class="service-card"
-                style="
-                  background-color: #fff;
-                  padding: 40px 30px;
-                  border-radius: 8px;
-                  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
-                  transition: all 0.3s;
-                ">
-                <div
-                  style="
-                    width: 70px;
-                    height: 70px;
-                    background-color: #ebf4ff;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    border-radius: 12px;
-                    margin-bottom: 25px;
-                  ">
-                  <span style="font-size: 1.75rem">✓</span>
-                </div>
-                <h3
-                  style="
-                    font-size: 1.3rem;
-                    font-weight: 700;
-                    color: #1a2a3a;
-                    margin-bottom: 15px;
-                  ">
-                  오프라인 실물 감정
-                </h3>
-                <p style="color: #4a5568; line-height: 1.7">
-                  오프라인 매장에서 실물을 직접 확인하는 정밀 감정 서비스를
-                  제공합니다. 더 자세한 상태 확인이 필요한 경우 추천합니다.
-                </p>
-              </div>
-
-              <div
-                class="service-card"
-                style="
-                  background-color: #fff;
-                  padding: 40px 30px;
-                  border-radius: 8px;
-                  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
-                  transition: all 0.3s;
-                ">
-                <div
-                  style="
-                    width: 70px;
-                    height: 70px;
-                    background-color: #ebf4ff;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    border-radius: 12px;
-                    margin-bottom: 25px;
-                  ">
-                  <span style="font-size: 1.75rem">⏱</span>
-                </div>
-                <h3
-                  style="
-                    font-size: 1.3rem;
-                    font-weight: 700;
-                    color: #1a2a3a;
-                    margin-bottom: 15px;
-                  ">
-                  공식 감정서 발급
-                </h3>
-                <p style="color: #4a5568; line-height: 1.7">
-                  QR코드가 포함된 공식 감정서를 발급해 드립니다. 위변조가
-                  불가능하며 언제든지 진위 확인이 가능합니다.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
       </div>
     </main>
 
@@ -822,30 +617,13 @@
             </h3>
             <ul style="list-style: none; padding: 0; margin: 0">
               <li style="margin-bottom: 10px">
-                <a href="/request" style="color: #cbd5e0; text-decoration: none"
-                  >감정 신청</a
-                >
-              </li>
-              <li style="margin-bottom: 10px">
-                <a href="/result" style="color: #cbd5e0; text-decoration: none"
+                <a href="/appr/result" style="color: #cbd5e0; text-decoration: none"
                   >감정서 조회</a
                 >
               </li>
               <li style="margin-bottom: 10px">
-                <a href="/repair" style="color: #cbd5e0; text-decoration: none"
+                <a href="/appr/repair" style="color: #cbd5e0; text-decoration: none"
                   >까사복원시스템</a
-                >
-              </li>
-              <li style="margin-bottom: 10px">
-                <a
-                  href="/authenticity"
-                  style="color: #cbd5e0; text-decoration: none"
-                  >정가품구별법</a
-                >
-              </li>
-              <li>
-                <a href="/mypage" style="color: #cbd5e0; text-decoration: none"
-                  >마이페이지</a
                 >
               </li>
             </ul>
@@ -1203,6 +981,47 @@
 
         let isToday = false; // 초기값은 전체 보기
 
+        function escapeRegExp(text) {
+          return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        }
+
+        function buildDisplayTitle(brand, modelName) {
+          const safeBrand = (brand || "").toString().trim();
+          let safeModel = (modelName || "").toString();
+
+          safeModel = safeModel.replace(/[□■◆◇]/g, " ").replace(/\s+/g, " ").trim();
+          if (!safeModel) return safeBrand;
+
+          safeModel = safeModel.split("/")[0].trim();
+          safeModel = safeModel.split(",")[0].trim();
+
+          if (safeBrand) {
+            const brandPattern = new RegExp(
+              `^(?:${escapeRegExp(safeBrand)}\\s*)+`,
+              "i"
+            );
+            safeModel = safeModel.replace(brandPattern, "").trim();
+
+            const brandWords = safeBrand.split(/\s+/);
+            const brandTail = brandWords[brandWords.length - 1];
+            if (brandTail) {
+              const logoPattern = new RegExp(
+                `\\b${escapeRegExp(brandTail)}\\s+logo\\b.*$`,
+                "i"
+              );
+              safeModel = safeModel.replace(logoPattern, "").trim();
+            }
+          }
+
+          safeModel = safeModel
+            .replace(/\s+/g, " ")
+            .replace(/(\b[^\s]+\b)\s+\1$/i, "$1")
+            .trim();
+
+          if (!safeModel) return safeBrand;
+          return `${safeBrand} ${safeModel}`.trim();
+        }
+
         // 토글 버튼 이벤트 리스너
         toggleAllBtn.addEventListener("click", function () {
           if (!isToday) return;
@@ -1296,9 +1115,10 @@
                   titleP.appendChild(typeSpan);
                   titleP.appendChild(
                     document.createTextNode(
-                      ` ${appraisal.brand || ""} ${
-                        appraisal.model_name || ""
-                      }`.trim()
+                      ` ${buildDisplayTitle(
+                        appraisal.brand,
+                        appraisal.model_name
+                      )}`.trim()
                     )
                   );
 
@@ -1411,7 +1231,7 @@
               link.href,
               window.location.origin
             ).searchParams.get("tab");
-            if (tabName) link.href = `/request?tab=${tabName}`;
+            if (tabName) link.href = `/appr/repair`;
           });
 
         // 상세 페이지 이동 핸들러 추가 (감정 결과 클릭시)

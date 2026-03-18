@@ -1,6 +1,6 @@
 const express = require("express");
 
-const { pool } = require("../shared");
+const { pool, sanitizeDisplayModelName } = require("../shared");
 
 const router = express.Router();
 
@@ -30,6 +30,10 @@ router.get("/certificate/:certificateNumber", async (req, res) => {
     }
 
     const appraisal = rows[0];
+    const normalizedModelName = sanitizeDisplayModelName(
+      appraisal.brand,
+      appraisal.model_name,
+    );
 
     // 검증 코드 생성 (간단히 certificate_number의 앞 6자리)
     const verification_code = certificateNumber.substring(0, 6);
@@ -50,7 +54,7 @@ router.get("/certificate/:certificateNumber", async (req, res) => {
       appraisal: {
         certificate_number: appraisal.certificate_number,
         brand: appraisal.brand,
-        model_name: appraisal.model_name,
+        model_name: normalizedModelName,
         category: appraisal.category,
         appraisal_type: appraisal.appraisal_type,
         created_at: appraisal.created_at,

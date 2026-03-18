@@ -1,7 +1,7 @@
 const express = require("express");
 const router = express.Router();
 
-const { pool } = require("./shared");
+const { pool, sanitizeDisplayModelName } = require("./shared");
 
 // 감정 목록 조회 - GET /api/appr/appraisals (전체 목록 조회, 로그인 여부와 관계없이)
 router.get("/", async (req, res) => {
@@ -87,6 +87,7 @@ router.get("/", async (req, res) => {
       // 본인 목록 조회인 경우: 모든 정보 포함
       appraisals = rows.map((row) => ({
         ...row,
+        model_name: sanitizeDisplayModelName(row.brand, row.model_name),
         representative_image: row.representative_image
           ? JSON.parse(row.representative_image)
           : null,
@@ -97,7 +98,7 @@ router.get("/", async (req, res) => {
         certificate_number: row.certificate_number,
         appraisal_type: row.appraisal_type,
         brand: row.brand,
-        model_name: row.model_name,
+        model_name: sanitizeDisplayModelName(row.brand, row.model_name),
         status: row.status,
         category: row.category,
         created_at: row.created_at,
