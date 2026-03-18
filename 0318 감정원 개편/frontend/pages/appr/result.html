@@ -1,0 +1,684 @@
+<!-- pages/appr/result.html -->
+<!-- 감정번호 조회 페이지 -->
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>감정번호조회 - CAS 명품감정시스템</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Montserrat:wght@500;600;700&display=swap"
+      rel="stylesheet" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Noto Sans KR", sans-serif;
+        color: #333;
+        line-height: 1.6;
+        background-color: #fff;
+        /* 배경색 흰색으로 통일 */
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      /* 헤더 & 푸터 공통 스타일 (다른 appr 페이지에서 가져옴) */
+
+      header {
+        background-color: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .header-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 0;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .header-left {
+        display: flex;
+        align-items: center;
+        gap: 40px;
+      }
+
+      .logo {
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: #1a2a3a;
+        text-decoration: none;
+        letter-spacing: -0.5px;
+        display: flex;
+        align-items: center;
+      }
+
+      .logo .cas-highlight {
+        background: linear-gradient(135deg, #1a2a3a 0%, #2d4263 100%);
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .nav-desktop {
+        display: none;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: nowrap;
+        justify-content: flex-end;
+      }
+
+      .nav-desktop a {
+        color: #333;
+        text-decoration: none;
+        font-weight: 500;
+        white-space: nowrap;
+        padding: 8px 12px;
+        border-radius: 6px;
+        transition: all 0.3s ease;
+        font-size: 0.95rem;
+      }
+
+      .nav-desktop a:hover {
+        color: #666;
+        background-color: rgba(0, 0, 0, 0.05);
+      }
+
+      .mobile-menu-btn {
+        display: block;
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+      }
+
+      .mobile-menu {
+        display: none;
+        position: fixed;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background-color: #fff;
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        z-index: 999;
+      }
+
+      .mobile-menu a {
+        display: block;
+        padding: 15px 20px;
+        color: #4a5568;
+        text-decoration: none;
+        border-bottom: 1px solid #e2e8f0;
+      }
+
+      .mobile-menu a:last-child {
+        border-bottom: none;
+      }
+
+      @media (min-width: 768px) {
+        .nav-desktop {
+          display: flex !important;
+          gap: 8px;
+        }
+        .mobile-menu-btn {
+          display: none !important;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .nav-desktop {
+          gap: 12px;
+        }
+        .nav-desktop a {
+          padding: 8px 16px;
+          font-size: 1rem;
+        }
+      }
+
+      .btn-modern {
+        padding: 14px 28px;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        text-decoration: none;
+      }
+
+      .btn-modern:before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 0;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.1);
+        transition: all 0.3s ease;
+        z-index: -1;
+      }
+
+      .btn-modern:hover:before {
+        width: 100%;
+      }
+
+      .btn-modern:disabled {
+        background-color: #ccc !important;
+        color: #666 !important;
+        cursor: not-allowed;
+      }
+
+      .btn-modern:disabled:before {
+        width: 0;
+      }
+
+      .input-modern {
+        border: 1px solid #e2e8f0;
+        background-color: #fff;
+        border-radius: 8px;
+        padding: 16px;
+        font-size: 1rem;
+        box-shadow: none;
+        transition: all 0.3s;
+        width: 100%;
+      }
+
+      .input-modern:focus {
+        outline: none;
+        border-color: #1a2a3a;
+        box-shadow: 0 0 0 2px rgba(26, 42, 58, 0.1);
+      }
+
+      #search-result-message {
+        margin-top: 20px;
+        padding: 10px;
+        border-radius: 4px;
+        text-align: center;
+        font-size: 0.9rem;
+      }
+
+      #search-result-message.error {
+        background-color: #fee2e2;
+        color: #b91c1c;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- 헤더 -->
+    <header>
+      <div class="container">
+        <div class="header-inner">
+          <div class="header-left">
+            <a href="/" class="logo">
+              <img
+                src="https://i.ibb.co/FqJhVh0T/image.png"
+                alt="CAS 명품감정시스템"
+                style="height: 40px" />
+            </a>
+
+            <nav class="nav-desktop">
+              <a href="/" class="btn-modern">홈</a>
+              <a href="/request" class="btn-modern">감정신청</a>
+              <a href="/result" class="btn-modern">감정번호조회</a>
+              <a href="/mypage" class="btn-modern">마이페이지</a>
+              <a href="/repair" class="btn-modern">까사복원시스템</a>
+              <a href="/authenticity" class="btn-modern">정가품구별법</a>
+              <a href="/signin" class="btn-modern">로그인</a>
+              <a href="/signup" class="btn-modern">회원가입</a>
+            </nav>
+          </div>
+
+          <button
+            class="mobile-menu-btn"
+            id="menu-icon"
+            onclick="toggleMobileMenu()">
+            ☰
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div
+      class="mobile-menu"
+      id="mobile-menu"
+      style="
+        display: none;
+        position: fixed;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background-color: #fff;
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        z-index: 999;
+      ">
+      <a
+        href="/"
+        style="
+          display: block;
+          padding: 15px 20px;
+          color: #4a5568;
+          text-decoration: none;
+          border-bottom: 1px solid #e2e8f0;
+        "
+        >홈</a
+      >
+      <a
+        href="/request"
+        style="
+          display: block;
+          padding: 15px 20px;
+          color: #4a5568;
+          text-decoration: none;
+          border-bottom: 1px solid #e2e8f0;
+        "
+        >감정신청</a
+      >
+      <a
+        href="/result"
+        style="
+          display: block;
+          padding: 15px 20px;
+          color: #4a5568;
+          text-decoration: none;
+          border-bottom: 1px solid #e2e8f0;
+        "
+        >감정번호조회</a
+      >
+      <a
+        href="/mypage"
+        style="
+          display: block;
+          padding: 15px 20px;
+          color: #4a5568;
+          text-decoration: none;
+          border-bottom: 1px solid #e2e8f0;
+        "
+        >마이페이지</a
+      >
+      <a
+        href="/repair"
+        style="
+          display: block;
+          padding: 15px 20px;
+          color: #4a5568;
+          text-decoration: none;
+          border-bottom: 1px solid #e2e8f0;
+        "
+        >까사복원시스템</a
+      >
+      <a
+        href="/authenticity"
+        style="
+          display: block;
+          padding: 15px 20px;
+          color: #4a5568;
+          text-decoration: none;
+          border-bottom: 1px solid #e2e8f0;
+        "
+        >정가품구별법</a
+      >
+      <a
+        href="/signin"
+        style="
+          display: block;
+          padding: 15px 20px;
+          color: #4a5568;
+          text-decoration: none;
+        "
+        >로그인</a
+      >
+      <a
+        href="/signup"
+        style="
+          display: block;
+          padding: 15px 20px;
+          color: #4a5568;
+          text-decoration: none;
+        "
+        >회원가입</a
+      >
+    </div>
+
+    <!-- 메인 콘텐츠 영역 -->
+    <main>
+      <section style="padding: 60px 0; background-color: #f8fafc">
+        <div class="container" style="max-width: 600px; margin: 0 auto">
+          <!-- 너비 조정 -->
+          <div style="text-align: center; margin-bottom: 40px">
+            <h1
+              style="
+                font-size: 2.25rem;
+                font-weight: 700;
+                color: #1a2a3a;
+                margin-bottom: 15px;
+              ">
+              감정번호 조회
+            </h1>
+            <p style="color: #4a5568; font-size: 1.1rem; line-height: 1.7">
+              발급받은 감정번호를 입력하여 감정 결과를 확인하세요.
+            </p>
+          </div>
+
+          <div
+            style="
+              background-color: #fff;
+              padding: 40px;
+              border-radius: 12px;
+              box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            ">
+            <form id="result-search-form">
+              <div style="margin-bottom: 20px">
+                <label
+                  for="certificate-id-input"
+                  style="
+                    display: block;
+                    font-weight: 500;
+                    color: #4a5568;
+                    margin-bottom: 8px;
+                  ">
+                  감정번호
+                </label>
+                <input
+                  type="text"
+                  id="certificate-id-input"
+                  class="input-modern"
+                  placeholder="예: CAS-L24-0001 또는 감정요청ID"
+                  required />
+              </div>
+              <button
+                type="submit"
+                class="btn-modern"
+                style="
+                  background-color: #1a2a3a;
+                  color: #fff;
+                  border: none;
+                  cursor: pointer;
+                  width: 100%;
+                  padding: 16px; /* 버튼 패딩 조정 */
+                  font-size: 1.05rem; /* 버튼 폰트 크기 조정 */
+                ">
+                조회하기
+              </button>
+            </form>
+            <div id="search-result-message" style="display: none"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 푸터 -->
+    <footer
+      style="background-color: #1a2a3a; color: #fff; padding: 40px 0 20px">
+      <div class="container">
+        <div
+          style="
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 30px;
+            margin-bottom: 30px;
+          "
+          class="grid-3">
+          <div>
+            <h3
+              style="font-size: 1.25rem; font-weight: 700; margin-bottom: 15px">
+              <span style="font-size: 0.9rem; vertical-align: top">ⓒ</span> CAS
+              명품감정시스템
+            </h3>
+            <p style="color: #cbd5e0; margin-bottom: 20px">
+              최고의 전문가들이 함께하는<br />국내 최고 명품 감정 서비스
+            </p>
+          </div>
+          <div>
+            <h3
+              style="font-size: 1.1rem; font-weight: 700; margin-bottom: 15px">
+              서비스
+            </h3>
+            <ul style="list-style: none; padding: 0; margin: 0">
+              <li style="margin-bottom: 10px">
+                <a href="/request" style="color: #cbd5e0; text-decoration: none"
+                  >감정 신청</a
+                >
+              </li>
+              <li style="margin-bottom: 10px">
+                <a href="/result" style="color: #cbd5e0; text-decoration: none"
+                  >감정서 조회</a
+                >
+              </li>
+              <li style="margin-bottom: 10px">
+                <a href="/repair" style="color: #cbd5e0; text-decoration: none"
+                  >까사복원시스템</a
+                >
+              </li>
+              <li style="margin-bottom: 10px">
+                <a
+                  href="/authenticity"
+                  style="color: #cbd5e0; text-decoration: none"
+                  >정가품구별법</a
+                >
+              </li>
+              <li>
+                <a href="/mypage" style="color: #cbd5e0; text-decoration: none"
+                  >마이페이지</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3
+              style="font-size: 1.1rem; font-weight: 700; margin-bottom: 15px">
+              정보
+            </h3>
+            <ul style="list-style: none; padding: 0; margin: 0">
+              <li style="margin-bottom: 10px">
+                <a href="#" style="color: #cbd5e0; text-decoration: none"
+                  >회사 소개</a
+                >
+              </li>
+              <li style="margin-bottom: 10px">
+                <a href="#" style="color: #cbd5e0; text-decoration: none"
+                  >이용약관</a
+                >
+              </li>
+              <li>
+                <a href="#" style="color: #cbd5e0; text-decoration: none"
+                  >개인정보처리방침</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div
+          style="
+            border-top: 1px solid #2d3748;
+            padding-top: 20px;
+            text-align: center;
+            color: #a0aec0;
+            font-size: 0.875rem;
+          ">
+          <p>© 2025 CAS 명품감정시스템. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      function toggleMobileMenu() {
+        const mobileMenu = document.getElementById("mobile-menu");
+        const menuIcon = document.getElementById("menu-icon");
+        if (mobileMenu.style.display === "block") {
+          mobileMenu.style.display = "none";
+          if (menuIcon) menuIcon.textContent = "☰";
+        } else {
+          mobileMenu.style.display = "block";
+          if (menuIcon) menuIcon.textContent = "✕";
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        const mobileMenuButton = document.querySelector(".mobile-menu-btn");
+        const navDesktop = document.querySelector(".nav-desktop");
+
+        function handleResponsiveLayout() {
+          if (window.innerWidth >= 768) {
+            if (navDesktop) navDesktop.style.display = "flex";
+            if (mobileMenuButton) mobileMenuButton.style.display = "none";
+            const mobileMenu = document.getElementById("mobile-menu");
+            if (mobileMenu) mobileMenu.style.display = "none";
+          } else {
+            if (navDesktop) navDesktop.style.display = "none";
+            if (mobileMenuButton) mobileMenuButton.style.display = "block";
+          }
+        }
+        handleResponsiveLayout();
+        window.addEventListener("resize", handleResponsiveLayout);
+
+        const searchForm = document.getElementById("result-search-form");
+        const certificateIdInput = document.getElementById(
+          "certificate-id-input"
+        );
+        const searchResultMessageEl = document.getElementById(
+          "search-result-message"
+        );
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const errorParam = urlParams.get("error");
+        const idParam = urlParams.get("id");
+        const certificateParam = urlParams.get("certificate");
+
+        // 에러 메시지 표시
+        if (errorParam === "not_found" && idParam) {
+          searchResultMessageEl.textContent = `입력하신 감정번호(${idParam})에 해당하는 감정서를 찾을 수 없습니다.`;
+          searchResultMessageEl.className = "error";
+          searchResultMessageEl.style.display = "block";
+        } else if (errorParam === "server_error") {
+          searchResultMessageEl.textContent =
+            "서버 오류가 발생했습니다. 잠시 후 다시 시도해주세요.";
+          searchResultMessageEl.className = "error";
+          searchResultMessageEl.style.display = "block";
+        } else if (errorParam === "access_denied" && certificateParam) {
+          // 접근 권한 없음 (다른 사람의 감정서)
+          searchResultMessageEl.textContent = `감정번호 ${certificateParam}는 본인만 조회할 수 있습니다. 감정 신청자로 로그인해주세요.`;
+          searchResultMessageEl.className = "error";
+          searchResultMessageEl.style.display = "block";
+          // 입력 필드에 감정번호 미리 채우기
+          certificateIdInput.value = certificateParam;
+        } else if (errorParam === "login_required" && certificateParam) {
+          // 로그인 필요
+          searchResultMessageEl.textContent = `감정 상세 정보를 확인하려면 로그인이 필요합니다. (감정번호: ${certificateParam})`;
+          searchResultMessageEl.className = "error";
+          searchResultMessageEl.style.display = "block";
+          // 입력 필드에 감정번호 미리 채우기
+          certificateIdInput.value = certificateParam;
+        }
+
+        if (searchForm) {
+          searchForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            const certificateId = certificateIdInput.value.trim();
+            searchResultMessageEl.style.display = "none"; // 이전 메시지 숨김
+
+            if (!certificateId) {
+              searchResultMessageEl.textContent = "감정번호를 입력해주세요.";
+              searchResultMessageEl.className = "error";
+              searchResultMessageEl.style.display = "block";
+              certificateIdInput.focus();
+              return;
+            }
+
+            // 백엔드의 통합 라우트로 이동 - 서버에서 처리
+            window.location.href = `/result/${encodeURIComponent(
+              certificateId
+            )}`;
+          });
+        }
+      });
+      // 로그인 상태에 따라 로그인/로그아웃 버튼을 변경하는 함수
+      function updateAuthButton() {
+        // 서버에 로그인 상태 확인 API 호출
+        fetch("/api/auth/user", {
+          method: "GET",
+          credentials: "include", // 쿠키를 포함하여 요청 전송
+        })
+          .then((response) => response.json())
+          .then((data) => {
+            // 로그인 버튼 요소들 가져오기 (데스크톱 및 모바일)
+            const desktopAuthButton = document.querySelector(
+              '.nav-desktop a[href="/signin"]'
+            );
+            const mobileAuthButton = document.querySelector(
+              '#mobile-menu a[href="/signin"]'
+            );
+            const desktopSignupButton = document.querySelector(
+              '.nav-desktop a[href="/signup"]'
+            );
+            const mobileSignupButton = document.querySelector(
+              '#mobile-menu a[href="/signup"]'
+            );
+
+            if (data.user && data.user.id) {
+              // 사용자가 로그인된 경우, 로그인 버튼을 로그아웃 버튼으로 변경 후 회원가입 버튼 숨김
+              if (desktopAuthButton) {
+                desktopAuthButton.textContent = "로그아웃";
+                desktopAuthButton.setAttribute("href", "#");
+                desktopAuthButton.addEventListener("click", handleLogout);
+              }
+
+              if (mobileAuthButton) {
+                mobileAuthButton.textContent = "로그아웃";
+                mobileAuthButton.setAttribute("href", "#");
+                mobileAuthButton.addEventListener("click", handleLogout);
+              }
+
+              if (desktopSignupButton) {
+                desktopSignupButton.style.display = "none"; // 데스크톱 회원가입 버튼 숨김
+              }
+
+              if (mobileSignupButton) {
+                mobileSignupButton.style.display = "none"; // 모바일 회원가입 버튼 숨김
+              }
+            }
+          })
+          .catch((error) => {
+            console.error("로그인 상태 확인 중 오류 발생:", error);
+          });
+      }
+
+      // 로그아웃 처리 함수
+      function handleLogout(event) {
+        event.preventDefault();
+
+        fetch("/api/auth/logout", {
+          method: "POST",
+          credentials: "include", // 쿠키를 포함하여 요청 전송
+        })
+          .then((response) => {
+            if (response.ok) {
+              // 로그아웃 성공 시 페이지 새로고침
+              window.location.reload();
+            } else {
+              console.error("로그아웃 실패");
+            }
+          })
+          .catch((error) => {
+            console.error("로그아웃 처리 중 오류 발생:", error);
+          });
+      }
+
+      // DOMContentLoaded 이벤트 리스너 추가
+      document.addEventListener("DOMContentLoaded", function () {
+        updateAuthButton();
+      });
+    </script>
+  </body>
+</html>

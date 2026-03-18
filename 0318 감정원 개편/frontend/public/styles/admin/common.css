@@ -1,0 +1,631 @@
+/* ============================================================
+   Admin UI - Apple Design + Furniture Aesthetic
+   까사트레이드 관리자 시스템
+   ============================================================ */
+
+:root {
+  /* CASA Design System - Primary palette */
+  --admin-bg: #F5F5F7;
+  --admin-bg-subtle: #F8F9FA;
+  --admin-card-bg: #FFFFFF;
+  --admin-border: #E5E5EA;
+  --admin-border-strong: #D1D1D6;
+  --admin-text: #1D1D1F;
+  --admin-text-secondary: #6E6E73;
+  --admin-muted: #86868B;
+
+  /* Accent - Design Guide #0071E3 */
+  --accent-primary: #0071E3;
+  --accent-primary-hover: #0077ED;
+  --accent-primary-soft: rgba(0, 113, 227, 0.12);
+
+  /* Semantic - sparingly used */
+  --accent-success: #34C759;
+  --accent-warning: #FF9500;
+  --accent-danger: #FF3B30;
+
+  /* Sidebar */
+  --sidebar-bg: #1D1D1F;
+  --sidebar-text: rgba(255, 255, 255, 0.85);
+  --sidebar-text-hover: #FFFFFF;
+  --sidebar-active-bg: rgba(255, 255, 255, 0.1);
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.08);
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.04);
+
+  /* Spacing & Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+}
+
+/* ========== Base Layout ========== */
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+  background: var(--admin-bg);
+  color: var(--admin-text);
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "SF Pro Display",
+    "SF Pro Text",
+    "Pretendard",
+    "Noto Sans KR",
+    sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ========== Sidebar - Clean Dark ========== */
+.sidebar {
+  width: 260px;
+  min-width: 260px;
+  background: var(--sidebar-bg);
+  color: var(--sidebar-text);
+  padding: 24px 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-logo {
+  padding: 0 24px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 16px;
+}
+
+.sidebar-logo h2 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--sidebar-text-hover);
+}
+
+.sidebar-menu {
+  flex: 1;
+  padding: 0 12px;
+}
+
+.sidebar-menu a {
+  display: flex;
+  align-items: center;
+  color: var(--sidebar-text);
+  text-decoration: none;
+  padding: 10px 14px;
+  margin-bottom: 2px;
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.sidebar-menu a:hover {
+  background: var(--sidebar-active-bg);
+  color: var(--sidebar-text-hover);
+}
+
+.sidebar-menu a.active {
+  background: var(--sidebar-active-bg);
+  color: var(--sidebar-text-hover);
+  font-weight: 600;
+}
+
+.sidebar-menu a.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 20px;
+  background: var(--accent-primary);
+  border-radius: 0 2px 2px 0;
+}
+
+.sidebar-menu a {
+  position: relative;
+}
+
+/* ========== Main Content ========== */
+.main-content {
+  flex: 1;
+  padding: 24px 32px;
+  overflow-y: auto;
+  background: transparent;
+  min-width: 0;
+}
+
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding: 20px 24px;
+  background: var(--admin-card-bg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--admin-border);
+}
+
+.main-header h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--admin-text);
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--admin-text-secondary);
+  font-size: 14px;
+}
+
+/* ========== Buttons - Apple Style ========== */
+.main-content .btn,
+.main-content button {
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--accent-primary);
+  color: #fff;
+  font-weight: 500;
+  font-size: 14px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-height: 36px;
+}
+
+.main-content .btn:hover:not(:disabled),
+.main-content button:hover:not(:disabled) {
+  background: var(--accent-primary-hover);
+}
+
+.main-content .btn.btn-secondary,
+.main-content button.btn-secondary {
+  background: var(--admin-card-bg);
+  color: var(--admin-text);
+  border: 1px solid var(--admin-border-strong);
+}
+
+.main-content .btn.btn-secondary:hover {
+  background: var(--admin-bg);
+}
+
+.main-content .btn:disabled,
+.main-content button:disabled {
+  background: var(--admin-border);
+  color: var(--admin-text-secondary);
+  cursor: not-allowed;
+}
+
+.main-content .btn.btn-danger {
+  background: var(--accent-danger);
+}
+
+.main-content .btn.btn-danger:hover {
+  background: var(--accent-danger);
+}
+
+.main-content .btn.btn-info {
+  background: var(--accent-primary);
+}
+
+.main-content .btn.btn-ghost,
+.main-content button.btn-ghost {
+  background: transparent !important;
+  color: var(--admin-text-secondary) !important;
+  border: 1px solid var(--admin-border) !important;
+}
+
+.main-content .btn.btn-ghost:hover:not(:disabled),
+.main-content button.btn-ghost:hover:not(:disabled) {
+  background: var(--admin-bg-subtle) !important;
+  color: var(--admin-text) !important;
+  border-color: var(--admin-border-strong) !important;
+}
+
+.main-content .btn.btn-sm,
+.main-content button.btn-sm {
+  padding: 6px 12px;
+  font-size: 13px;
+  min-height: 28px;
+}
+
+/* ========== Admin Switch - Segmented Control ========== */
+.admin-switch {
+  display: inline-flex;
+  align-items: center;
+  background: var(--admin-bg);
+  border-radius: var(--radius-md);
+  padding: 4px;
+  border: 1px solid var(--admin-border);
+}
+
+.admin-switch a {
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--admin-text-secondary);
+  transition: all 0.2s ease;
+}
+
+.admin-switch a.active {
+  background: var(--admin-card-bg);
+  color: var(--admin-text);
+  box-shadow: var(--shadow-sm);
+}
+
+.admin-switch a.inactive:hover {
+  color: var(--admin-text);
+}
+
+/* ========== Filter Tabs - Simplified Segmented Control ========== */
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px;
+  background: var(--admin-card-bg);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--admin-border);
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.filter-tab {
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  background: transparent;
+  border: none;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--admin-text-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-tab:hover {
+  background: var(--admin-bg);
+  color: var(--admin-text);
+}
+
+.filter-tab.active {
+  background: var(--accent-primary);
+  color: #fff;
+}
+
+/* ========== Cards ========== */
+.card {
+  background: var(--admin-card-bg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 20px;
+  margin-bottom: 20px;
+  border: 1px solid var(--admin-border);
+}
+
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--admin-border);
+  color: var(--admin-text);
+}
+
+/* ========== Data Table ========== */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.data-table th,
+.data-table td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--admin-border);
+}
+
+.data-table th {
+  background: var(--admin-bg-subtle);
+  font-weight: 600;
+  color: var(--admin-text-secondary);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.data-table tr:hover {
+  background: var(--admin-bg-subtle);
+}
+
+.data-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* ========== Badges ========== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.badge-success {
+  background: rgba(52, 199, 89, 0.15);
+  color: var(--accent-success);
+}
+
+.badge-warning {
+  background: rgba(255, 149, 0, 0.15);
+  color: var(--accent-warning);
+}
+
+.badge-danger {
+  background: rgba(255, 59, 48, 0.12);
+  color: var(--accent-danger);
+}
+
+.badge-info {
+  background: rgba(0, 113, 227, 0.12);
+  color: var(--accent-primary);
+}
+
+.badge-secondary {
+  background: var(--admin-bg);
+  color: var(--admin-text-secondary);
+}
+
+/* 미수금 등 위험 금액 - 빨간색 */
+.text-danger,
+.summary-item .value.text-danger,
+.data-table .text-danger {
+  color: var(--accent-danger) !important;
+  font-weight: 600 !important;
+}
+
+/* ========== Forms ========== */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: var(--admin-text);
+  font-size: 14px;
+}
+
+.form-control {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--admin-border-strong);
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  background: var(--admin-card-bg);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.2);
+}
+
+.form-control-sm {
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+/* ========== Modals ========== */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+  animation: modalFadeIn 0.25s ease;
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modal-dialog {
+  background: var(--admin-card-bg);
+  border-radius: var(--radius-xl);
+  width: 560px;
+  max-width: 95%;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-lg);
+  animation: modalSlideIn 0.3s ease;
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--admin-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--admin-text);
+}
+
+.modal-body {
+  padding: 24px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.modal-footer {
+  padding: 16px 24px;
+  border-top: 1px solid var(--admin-border);
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.close-modal {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: var(--admin-text-secondary);
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+}
+
+.close-modal:hover {
+  color: var(--admin-text);
+}
+
+/* ========== Pagination ========== */
+.pagination {
+  margin: 24px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#pagination button {
+  min-width: 40px;
+  height: 40px;
+  padding: 0 12px;
+  font-size: 14px;
+  border: 1px solid var(--admin-border);
+  background: var(--admin-card-bg);
+  color: var(--admin-text);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+#pagination button:hover:not(:disabled) {
+  background: var(--admin-bg);
+  border-color: var(--admin-border-strong);
+}
+
+#pagination button.active {
+  background: var(--accent-primary);
+  color: #fff;
+  border-color: var(--accent-primary);
+}
+
+#pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ========== Utility ========== */
+.text-center {
+  text-align: center;
+}
+
+.loading,
+.no-data {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--admin-text-secondary);
+}
+
+/* ========== Utility Classes ========== */
+.hidden { display: none !important; }
+.show { display: block !important; }
+.show-flex { display: flex !important; }
+
+/* ========== Settlement Modal ========== */
+#settlementApprovalModal .modal-dialog {
+  width: 900px;
+  max-width: 96%;
+}
+
+/* ========== Responsive ========== */
+@media (max-width: 768px) {
+  .admin-layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-width: unset;
+    padding: 16px;
+  }
+
+  .sidebar-menu {
+    display: flex;
+    overflow-x: auto;
+    gap: 8px;
+    padding-bottom: 8px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .sidebar-menu a {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .main-content {
+    padding: 16px;
+  }
+
+  .main-header {
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .filter-tabs {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .filter-tab {
+    flex-shrink: 0;
+  }
+}

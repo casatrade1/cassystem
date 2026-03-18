@@ -1,0 +1,1114 @@
+/* ============================================================
+   경매 관리 페이지 - Apple + Furniture Design
+   direct-bids, live-bids, all-bids
+   ============================================================ */
+
+/* ========== 검색 + 필터 통합 바 ========== */
+.search-filter-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 24px;
+  background: var(--admin-card-bg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--admin-border);
+  margin-bottom: 16px;
+}
+
+.search-box {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.search-box input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 18px;
+  border: 1px solid var(--admin-border-strong);
+  border-radius: var(--radius-md);
+  font-size: 15px;
+  background: var(--admin-bg-subtle);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.search-box input[type="text"]:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.15);
+  background: var(--admin-card-bg);
+}
+
+.search-box input::placeholder {
+  color: var(--admin-text-secondary);
+}
+
+.btn-search {
+  padding: 12px 24px;
+  flex-shrink: 0;
+}
+
+.btn-ghost {
+  background: transparent !important;
+  color: var(--admin-text-secondary) !important;
+  border: 1px solid var(--admin-border) !important;
+}
+
+.btn-ghost:hover {
+  background: var(--admin-bg) !important;
+}
+
+/* ========== 필터 필 - 상태 pills ========== */
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.filter-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--admin-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.filter-pills .filter-tabs {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 4px;
+  background: var(--admin-bg);
+  border: none;
+  box-shadow: none;
+}
+
+.filter-pills .filter-tab {
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+/* ========== 일괄 작업 바 ========== */
+.bulk-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16px;
+  padding: 14px 20px;
+  background: var(--admin-bg-subtle);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--admin-border);
+  margin-bottom: 16px;
+}
+
+.bulk-left,
+.bulk-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: nowrap;
+}
+
+.bulk-right {
+  margin-left: 0;
+}
+
+.bulk-selection-hint {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--admin-text-secondary);
+  padding: 6px 12px;
+  background: var(--admin-card-bg);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--admin-border);
+  white-space: nowrap;
+}
+
+.bulk-status-target {
+  min-width: 136px;
+  max-width: 160px;
+}
+
+.bulk-actions .btn,
+.bulk-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.btn-sm {
+  padding: 8px 16px;
+  font-size: 13px;
+  min-height: 32px;
+}
+
+/* ========== 고급 필터 (접이식) ========== */
+.advanced-filters {
+  margin-bottom: 16px;
+  padding: 16px 20px;
+  background: var(--admin-card-bg);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--admin-border);
+}
+
+.advanced-filters > summary {
+  list-style: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--admin-text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.advanced-filters > summary::-webkit-details-marker {
+  display: none;
+}
+
+.advanced-filters > summary::before {
+  content: "▸";
+  font-size: 12px;
+  color: var(--admin-text-secondary);
+  transition: transform 0.2s;
+}
+
+.advanced-filters[open] > summary::before {
+  content: "▾";
+}
+
+.filter-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--admin-border);
+}
+
+/* 필터 한 줄 배치 (직접/현장 경매 동일) */
+.filter-options-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--admin-border);
+}
+
+.filter-options-row .filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.filter-options-row .filter-group label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--admin-text-secondary);
+}
+
+.filter-options-row .filter-group:has(select) {
+  min-width: 90px;
+}
+.filter-options-row .filter-group:has(input[type="date"]) {
+  min-width: 130px;
+}
+
+.filter-options-row .filter-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+/* 토글 한 줄 안에 맞추기 */
+.filter-options-row .toggle-switch {
+  align-self: flex-end;
+  margin-bottom: 2px;
+}
+
+/* 호환: 기존 filter-options-flow */
+.filter-options-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--admin-border);
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 20px;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 120px;
+}
+
+.filter-group label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--admin-text-secondary);
+}
+
+.filter-row-3 .filter-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* 기간 퀵 버튼 - 연한 pill 스타일 */
+.quick-dates-pill {
+  display: flex;
+  gap: 6px;
+}
+
+.btn-pill {
+  padding: 8px 14px;
+  border: 1px solid var(--admin-border);
+  border-radius: var(--radius-full);
+  background: var(--admin-card-bg);
+  color: var(--admin-text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-pill:hover {
+  background: var(--admin-bg-subtle);
+  color: var(--admin-text);
+  border-color: var(--admin-border-strong);
+}
+
+.btn-pill.active {
+  background: var(--accent-primary);
+  color: #fff;
+  border-color: var(--accent-primary);
+}
+
+/* 호환: 기존 quick-dates */
+.quick-dates {
+  display: flex;
+  gap: 6px;
+}
+
+.quick-dates .btn,
+.quick-dates .btn-pill {
+  padding: 8px 14px;
+  font-size: 12px;
+}
+
+.filter-options label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--admin-text-secondary);
+}
+
+.sort-options,
+.date-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.date-inputs {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+/* ========== 토글 스위치 ========== */
+.toggle-switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.toggle-switch input[type="checkbox"] {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-slider {
+  width: 44px;
+  height: 24px;
+  background: var(--admin-border-strong);
+  border-radius: var(--radius-full);
+  position: relative;
+  transition: background 0.2s;
+}
+
+.toggle-slider::before {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  left: 2px;
+  top: 2px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s;
+}
+
+input:checked + .toggle-slider {
+  background: var(--accent-primary);
+}
+
+input:checked + .toggle-slider::before {
+  transform: translateX(20px);
+}
+
+.toggle-label {
+  font-size: 14px;
+  color: var(--admin-text);
+}
+
+/* ========== 작업중 존 현황 ========== */
+.processing-zone-summary {
+  margin-bottom: 16px;
+  padding: 16px 20px;
+  background: var(--admin-card-bg);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--admin-border);
+}
+
+.processing-zone-summary .title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--admin-text-secondary);
+  margin-bottom: 12px;
+}
+
+.processing-zone-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 8px;
+}
+
+.processing-zone-item {
+  padding: 12px;
+  background: var(--admin-bg-subtle);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--admin-border);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.processing-zone-item:hover {
+  border-color: var(--accent-primary);
+  background: rgba(0, 113, 227, 0.06);
+}
+
+.processing-zone-item.is-active {
+  background: rgba(0, 113, 227, 0.12);
+  border-color: var(--accent-primary);
+}
+
+.processing-zone-item .name {
+  font-size: 11px;
+  color: var(--admin-text-secondary);
+}
+
+.processing-zone-item .count {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--admin-text);
+  margin-top: 4px;
+}
+
+/* ========== 테이블 카드 ========== */
+.card .data-table {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+/* ========== 상품 정보 ========== */
+.item-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.item-thumbnail {
+  width: 56px;
+  height: 56px;
+  min-width: 56px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--admin-border);
+  background: var(--admin-bg);
+}
+
+.item-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.item-details > div:first-child {
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.item-details > div:first-child a {
+  color: var(--accent-primary);
+  text-decoration: none;
+}
+
+.item-details > div:first-child a:hover {
+  text-decoration: underline;
+}
+
+.item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+.item-meta span {
+  padding: 4px 8px;
+  background: var(--admin-bg);
+  border-radius: var(--radius-sm);
+  color: var(--admin-text-secondary);
+}
+
+/* ========== 가격 표시 ========== */
+.price-display,
+.price-preview {
+  margin-top: 8px;
+  padding: 10px 14px;
+  background: var(--admin-bg-subtle);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  color: var(--accent-primary);
+  font-size: 14px;
+}
+
+.price-comparison {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+}
+
+.price-comparison.warning {
+  background: rgba(255, 149, 0, 0.12);
+  color: var(--accent-warning);
+}
+
+.price-comparison.success {
+  background: rgba(52, 199, 89, 0.12);
+  color: var(--accent-success);
+}
+
+/* ========== 액션 버튼 ========== */
+.action-cell {
+  min-width: 180px;
+}
+
+.action-buttons-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.action-buttons-row .btn,
+.action-buttons-row .form-control-sm {
+  margin: 0;
+}
+
+.action-buttons-row .btn {
+  padding: 6px 12px;
+  font-size: 12px;
+  min-height: 30px;
+}
+
+/* ========== 기존 search-section 호환 (all-bids 등) ========== */
+.search-section {
+  background: var(--admin-card-bg);
+  padding: 20px 24px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--admin-border);
+  margin-bottom: 16px;
+}
+
+.search-input-group {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.search-input-group input[type="text"] {
+  flex: 1;
+  min-width: 200px;
+  padding: 12px 16px;
+  border: 1px solid var(--admin-border-strong);
+  border-radius: var(--radius-md);
+  font-size: 14px;
+}
+
+/* ========== 통합경매 (all-bids) 전용 ========== */
+.all-bids-search-section {
+  background: var(--admin-card-bg);
+  padding: 20px 24px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--admin-border);
+  box-shadow: var(--shadow-card);
+  margin-bottom: 16px;
+}
+
+.all-bids-search-row {
+  margin-bottom: 16px;
+}
+
+.search-input-wrap {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.search-input-wrap input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 16px;
+  border: 1px solid var(--admin-border);
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  background: var(--admin-card-bg);
+}
+
+.search-input-wrap input:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px var(--accent-primary-soft);
+}
+
+.unified-page-size {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.unified-page-size label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--admin-text-secondary);
+  white-space: nowrap;
+}
+
+.unified-page-size select {
+  min-width: 92px;
+}
+
+/* Segmented Control - 바로 보기 */
+.quick-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.quick-filters-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--admin-text-secondary);
+  letter-spacing: 0.04em;
+}
+
+.quick-filters-segmented {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px;
+  background: var(--admin-bg-subtle);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--admin-border);
+}
+
+.quick-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--admin-text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.quick-filter-btn:hover {
+  background: var(--admin-card-bg);
+  color: var(--admin-text);
+}
+
+.quick-filter-btn.active {
+  background: var(--accent-primary);
+  color: #fff;
+}
+
+.quick-filter-btn .quick-count {
+  padding: 2px 6px;
+  background: rgba(0, 0, 0, 0.06);
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.quick-filter-btn:hover .quick-count {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.quick-filter-btn.active .quick-count {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* 결과 섹션 */
+.all-bids-results-section {
+  background: var(--admin-card-bg);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--admin-border);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.all-bids-results-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  background: var(--admin-bg-subtle);
+  border-bottom: 1px solid var(--admin-border);
+}
+
+.results-count {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--admin-text-secondary);
+}
+
+/* Segmented Control - 전체/현장/직접 */
+.result-type-segmented {
+  display: inline-flex;
+  padding: 4px;
+  background: var(--admin-card-bg);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--admin-border);
+}
+
+.result-type-segmented .result-tab {
+  padding: 8px 16px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--admin-text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.result-type-segmented .result-tab:hover {
+  color: var(--admin-text);
+}
+
+.result-type-segmented .result-tab.active {
+  background: var(--accent-primary);
+  color: #ffffff;
+}
+
+.result-type-segmented .result-tab span {
+  margin-left: 4px;
+  opacity: 0.9;
+}
+
+.unified-table-container {
+  overflow-x: auto;
+}
+
+.unified-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.unified-table th,
+.unified-table td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--admin-border);
+}
+
+.unified-table th {
+  background: var(--admin-bg-subtle);
+  font-weight: 600;
+  color: var(--admin-text-secondary);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.unified-table tbody tr:hover {
+  background: var(--admin-bg-subtle);
+}
+
+/* 타입 배지 - 디자인 가이드 (색 통일) */
+.badge-type-live {
+  background: rgba(52, 199, 89, 0.12);
+  color: #2d9d4a;
+}
+
+.badge-type-direct {
+  background: var(--accent-primary-soft);
+  color: var(--accent-primary);
+}
+
+.badge-type-instant {
+  background: rgba(230, 126, 34, 0.12);
+  color: #c0611b;
+}
+
+/* 통합경매 행 구분 */
+.live-bid-row td:first-child,
+.direct-bid-row td:first-child,
+.instant-bid-row td:first-child {
+  font-weight: 500;
+}
+
+.load-more-section {
+  padding: 16px 20px;
+  text-align: center;
+  border-top: 1px solid var(--admin-border);
+}
+
+/* btn-ghost (공통) */
+.btn-ghost {
+  background: transparent !important;
+  color: var(--admin-text-secondary) !important;
+  border: 1px solid var(--admin-border) !important;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: var(--admin-bg-subtle) !important;
+  color: var(--admin-text) !important;
+}
+
+/* 호환: 기존 quick-actions/quick-btn */
+.quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.quick-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid var(--admin-border);
+  background: var(--admin-card-bg);
+  color: var(--admin-text);
+  transition: all 0.2s;
+}
+
+.quick-btn:hover {
+  background: var(--admin-bg-subtle);
+  border-color: var(--admin-border-strong);
+}
+
+.quick-count {
+  padding: 2px 8px;
+  background: rgba(0, 0, 0, 0.06);
+  border-radius: var(--radius-full);
+  font-size: 11px;
+}
+
+/* ========== 상품 상세 모달 (현장/직접/통합 공통) ========== */
+.live-detail-modal {
+  width: min(1040px, 96vw);
+  max-width: min(1040px, 96vw);
+  max-height: 92vh;
+}
+
+.live-detail-modal .modal-body {
+  padding: 18px 20px;
+}
+
+.live-detail-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.live-detail-left {
+  min-width: 0;
+}
+
+.live-detail-main-image-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: var(--admin-bg-subtle);
+  border: 1px solid var(--admin-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.live-detail-main-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background: #fff;
+  transition:
+    transform 0.25s ease,
+    transform-origin 0.2s ease;
+}
+
+.live-detail-main-image.zoom-active {
+  transform: scale(1.65);
+  cursor: zoom-in;
+}
+
+.live-detail-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.live-detail-nav.prev {
+  left: 10px;
+}
+
+.live-detail-nav.next {
+  right: 10px;
+}
+
+.live-detail-nav:hover:not(:disabled) {
+  background: rgba(0, 0, 0, 0.72);
+}
+
+.live-detail-nav:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+.live-detail-thumbs {
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.live-detail-thumb {
+  width: 74px;
+  height: 74px;
+  min-width: 74px;
+  padding: 0;
+  border: 1px solid var(--admin-border);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  cursor: pointer;
+  overflow: hidden;
+  flex: 0 0 auto;
+}
+
+.live-detail-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.live-detail-thumb.active {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 2px rgba(0, 113, 227, 0.16);
+}
+
+.live-detail-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.live-detail-row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.live-detail-row strong {
+  color: var(--admin-text-secondary);
+  font-weight: 600;
+}
+
+.live-detail-row span,
+.live-detail-row a {
+  color: var(--admin-text);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.live-detail-row a {
+  color: var(--accent-primary);
+  text-decoration: none;
+}
+
+.live-detail-row a:hover {
+  text-decoration: underline;
+}
+
+.live-detail-quick-propose {
+  margin-top: 10px;
+  border: 1px solid var(--admin-border);
+  background: var(--admin-bg-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px;
+}
+
+.live-detail-quick-title {
+  font-weight: 700;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.live-detail-quick-target {
+  margin: 0 0 10px;
+  color: var(--admin-text-secondary);
+  font-size: 12px;
+}
+
+.live-detail-quick-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.live-detail-quick-controls .form-control {
+  min-width: 0;
+  flex: 1;
+}
+
+.live-detail-quick-controls .btn {
+  white-space: nowrap;
+}
+
+/* ========== 반응형 ========== */
+@media (max-width: 1100px) {
+  .live-detail-body {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .live-detail-modal {
+    width: min(720px, 96vw);
+  }
+}
+
+@media (max-width: 768px) {
+  .search-filter-bar {
+    padding: 16px;
+  }
+
+  .search-box {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .bulk-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .bulk-left,
+  .bulk-right {
+    justify-content: flex-start;
+    margin-left: 0;
+  }
+
+  .filter-options {
+    grid-template-columns: 1fr;
+  }
+
+  .live-detail-modal {
+    width: 96vw;
+    max-height: 94vh;
+  }
+
+  .live-detail-modal .modal-header,
+  .live-detail-modal .modal-footer {
+    padding: 14px 16px;
+  }
+
+  .live-detail-modal .modal-body {
+    padding: 14px 16px;
+  }
+
+  .live-detail-row {
+    grid-template-columns: 86px minmax(0, 1fr);
+    font-size: 12px;
+    gap: 6px;
+  }
+
+  .live-detail-thumb {
+    width: 62px;
+    height: 62px;
+    min-width: 62px;
+  }
+}

@@ -1,0 +1,194 @@
+/* public/styles/admin/transactions.css */
+
+/* ========================================
+   탭 네비게이션
+======================================== */
+.tab-navigation {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+  border-bottom: 2px solid #e9ecef;
+  padding-bottom: 0;
+}
+
+.tab-btn {
+  padding: 12px 24px;
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  font-size: 15px;
+  font-weight: 600;
+  color: #666;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tab-btn:hover {
+  color: var(--accent-primary);
+}
+
+.tab-btn.active {
+  color: var(--accent-primary);
+  border-bottom-color: var(--accent-primary);
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+/* ========================================
+   대기 건수 배지
+======================================== */
+.pending-badge {
+  background: #fff3cd;
+  color: #856404;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-left: 12px;
+}
+
+/* ========================================
+   테이블
+======================================== */
+.admin-memo {
+  color: var(--accent-danger);
+  font-weight: 600;
+}
+
+/* ========================================
+   모달 - 정보 행
+======================================== */
+.transaction-info,
+.settlement-info {
+  background: #f8f9fa;
+  border-radius: 10px;
+  padding: 16px 20px;
+  border: 1px solid #e9ecef;
+  margin-bottom: 20px;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.info-row.highlight {
+  padding: 16px 20px;
+  background: linear-gradient(135deg, var(--accent-primary-soft) 0%, var(--admin-bg-subtle) 100%);
+  border-radius: 10px;
+  border: 2px solid var(--accent-primary);
+  margin-top: 12px;
+}
+
+.info-row .label {
+  font-size: 14px;
+  color: #6c757d;
+  font-weight: 500;
+  min-width: 120px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.info-row .value {
+  font-size: 15px;
+  font-weight: 600;
+  color: #212529;
+  text-align: right;
+  flex: 1;
+  padding-left: 20px;
+  word-break: keep-all;
+}
+
+.info-row .value.primary {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--accent-primary);
+}
+
+/* ========================================
+   상태 배지
+======================================== */
+.status-badge {
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-badge.status-pending {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.status-badge.status-confirmed,
+.status-badge.status-paid {
+  background: #d4edda;
+  color: #155724;
+}
+
+.status-badge.status-rejected,
+.status-badge.status-unpaid {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+/* ========================================
+   반응형
+======================================== */
+@media (max-width: 768px) {
+  .tab-navigation {
+    flex-direction: column;
+  }
+
+  .tab-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .info-row .label {
+    min-width: 95px;
+    font-size: 13px;
+  }
+
+  .info-row .value {
+    font-size: 14px;
+    padding-left: 12px;
+  }
+
+  .info-row .value.primary {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .info-row .label {
+    min-width: 85px;
+    font-size: 12px;
+  }
+
+  .info-row .value {
+    font-size: 13px;
+    padding-left: 10px;
+  }
+
+  .info-row .value.primary {
+    font-size: 18px;
+  }
+}

@@ -1,0 +1,2207 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>관리자 페이지 - CAS 명품감정시스템</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap"
+      rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Noto Sans KR", sans-serif;
+      }
+
+      body {
+        background-color: #f8fafc;
+        color: #333;
+        line-height: 1.6;
+      }
+
+      .container {
+        display: flex;
+        min-height: 100vh;
+      }
+
+      .sidebar {
+        width: 250px;
+        background-color: #1a2a3a;
+        color: #fff;
+        padding: 20px 0;
+      }
+
+      .logo {
+        padding: 0 20px 20px;
+        margin-bottom: 20px;
+        border-bottom: 1px solid #2c3e50;
+        font-weight: 700;
+        font-size: 1.3rem;
+      }
+
+      .logo img {
+        max-width: 100%;
+        height: 40px;
+      }
+
+      .nav-tabs {
+        list-style: none;
+      }
+
+      .nav-tabs li {
+        padding: 0;
+        margin-bottom: 5px;
+      }
+
+      .nav-tabs li a {
+        display: block;
+        padding: 12px 20px;
+        color: #cbd5e0;
+        text-decoration: none;
+        transition: all 0.3s;
+      }
+
+      .nav-tabs li a:hover {
+        background-color: #2c3e50;
+        color: #fff;
+      }
+
+      .nav-tabs li a.active {
+        background-color: #2c3e50;
+        color: #fff;
+        border-left: 4px solid #60a5fa;
+        padding-left: 16px;
+      }
+
+      .main-content {
+        flex: 1;
+        padding: 20px;
+        overflow-y: auto;
+      }
+
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #e2e8f0;
+      }
+
+      .tab-content {
+        display: none;
+      }
+
+      .tab-content.active {
+        display: block;
+      }
+
+      .card {
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        padding: 20px;
+        margin-bottom: 20px;
+      }
+
+      .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #e2e8f0;
+      }
+
+      .card-title {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #1a2a3a;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      table th,
+      table td {
+        padding: 12px 15px;
+        text-align: left;
+        border-bottom: 1px solid #e2e8f0;
+      }
+
+      table th {
+        background-color: #f8fafc;
+        font-weight: 500;
+        color: #4a5568;
+      }
+
+      table tr:hover {
+        background-color: #f8fafc;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 8px 15px;
+        border-radius: 6px;
+        background-color: #1a2a3a;
+        color: #fff;
+        border: none;
+        cursor: pointer;
+        font-size: 0.9rem;
+        transition: all 0.3s;
+        text-decoration: none;
+      }
+
+      .btn:hover {
+        background-color: #2c3e50;
+      }
+
+      .btn-outline {
+        background-color: transparent;
+        border: 1px solid #1a2a3a;
+        color: #1a2a3a;
+      }
+
+      .btn-outline:hover {
+        background-color: #1a2a3a;
+        color: #fff;
+      }
+
+      .search-bar {
+        display: flex;
+        margin-bottom: 20px;
+        max-width: 600px;
+      }
+
+      .search-bar input {
+        flex: 1;
+        padding: 10px 15px;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px 0 0 6px;
+      }
+
+      .search-bar button {
+        padding: 10px 15px;
+        background-color: #1a2a3a;
+        color: #fff;
+        border: none;
+        border-radius: 0 6px 6px 0;
+        cursor: pointer;
+      }
+
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 1000;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .modal-content {
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        padding: 25px;
+        width: 100%;
+        max-width: 600px;
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+
+      .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #e2e8f0;
+      }
+
+      .modal-title {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #1a2a3a;
+      }
+
+      .modal-close {
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: #4a5568;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+      }
+
+      .form-input,
+      .form-select,
+      .form-textarea {
+        width: 100%;
+        padding: 10px 15px;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        font-size: 0.95rem;
+      }
+
+      .form-textarea {
+        min-height: 120px;
+        resize: vertical;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 5px 10px;
+        border-radius: 50px;
+        font-size: 0.75rem;
+        font-weight: 600;
+      }
+
+      .badge-success {
+        background-color: #d1fae5;
+        color: #059669;
+      }
+
+      .badge-warning {
+        background-color: #fef3c7;
+        color: #d97706;
+      }
+
+      .badge-error {
+        background-color: #fee2e2;
+        color: #dc2626;
+      }
+
+      .badge-info {
+        background-color: #e0f2fe;
+        color: #0284c7;
+      }
+
+      .pagination {
+        display: flex;
+        justify-content: center;
+        margin-top: 20px;
+      }
+
+      .pagination-item {
+        display: inline-block;
+        padding: 8px 12px;
+        margin: 0 5px;
+        border-radius: 4px;
+        color: #4a5568;
+        text-decoration: none;
+      }
+
+      .pagination-item:hover {
+        background-color: #e2e8f0;
+      }
+
+      .pagination-item.active {
+        background-color: #1a2a3a;
+        color: #fff;
+      }
+
+      .pagination-item.page-jump.disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .alert {
+        padding: 15px;
+        border-radius: 6px;
+        margin-bottom: 20px;
+      }
+
+      .alert-success {
+        background-color: #d1fae5;
+        color: #059669;
+      }
+
+      .alert-error {
+        background-color: #fee2e2;
+        color: #dc2626;
+      }
+
+      .brand-header {
+        background-color: #f1f5f9;
+        font-weight: bold;
+      }
+
+      /* 간단한 토글 버튼 스타일 */
+      .admin-switch {
+        display: flex;
+        align-items: center;
+        margin-left: 20px;
+        background-color: #f8fafc;
+        border-radius: 6px;
+        padding: 2px;
+        border: 1px solid #e2e8f0;
+      }
+
+      .admin-switch a {
+        padding: 6px 12px;
+        text-decoration: none;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: 500;
+        transition: all 0.2s;
+      }
+
+      .admin-switch a.active {
+        background-color: #2c6ecb;
+        color: white;
+      }
+
+      .admin-switch a.inactive {
+        color: #666;
+      }
+
+      .admin-switch a.inactive:hover {
+        background-color: #e2e8f0;
+        color: #333;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="sidebar">
+        <div class="logo">
+          <img
+            src="https://i.ibb.co/FqJhVh0T/image.png"
+            alt="CAS 명품감정시스템" />
+        </div>
+        <ul class="nav-tabs">
+          <li>
+            <a href="#" class="active" data-tab="appraisals">감정 관리</a>
+          </li>
+          <li><a href="#" data-tab="restorations">복원 서비스 관리</a></li>
+          <li><a href="#" data-tab="requests">복원 요청 관리</a></li>
+          <li><a href="#" data-tab="banners">배너 관리</a></li>
+          <li>
+            <a href="#" data-tab="authenticity-guides">정품 구별법 관리</a>
+          </li>
+          <li><a href="#" data-tab="users">회원 관리</a></li>
+          <li><a href="#" data-tab="payments">결제 관리</a></li>
+        </ul>
+      </div>
+
+      <div class="main-content">
+        <div class="header">
+          <h1 id="page-title">감정 관리</h1>
+          <div>
+            <span id="admin-name">관리자</span> 님
+            <a
+              href="/appr/signin"
+              class="btn btn-outline"
+              style="margin-left: 10px"
+              >로그아웃</a
+            >
+          </div>
+          <div style="display: flex; align-items: center">
+            <!-- 간단한 토글 버튼 -->
+            <div class="admin-switch">
+              <a href="https://casastrade.com/admin" class="inactive"
+                >경매 관리</a
+              >
+              <a href="#" class="active">명품감정</a>
+            </div>
+
+            <div>
+              <span id="admin-name">관리자</span> 님
+              <a
+                href="/appr/signin"
+                class="btn btn-outline"
+                style="margin-left: 10px"
+                >로그아웃</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- 감정 관리 탭 -->
+        <div id="appraisals-tab" class="tab-content active">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">감정 목록</div>
+              <div>
+                <select
+                  id="appraisal-items-per-page"
+                  class="form-select"
+                  style="
+                    width: auto;
+                    display: inline-block;
+                    margin-right: 10px;
+                  ">
+                  <option value="10" selected>10개씩 보기</option>
+                  <option value="20">20개씩 보기</option>
+                  <option value="50">50개씩 보기</option>
+                  <option value="100">100개씩 보기</option>
+                </select>
+                <select
+                  id="appraisal-status-filter"
+                  class="form-select"
+                  style="
+                    width: auto;
+                    display: inline-block;
+                    margin-right: 10px;
+                  ">
+                  <option value="all">전체 상태</option>
+                  <option value="pending">접수완료</option>
+                  <option value="in_review">감정중</option>
+                  <option value="completed">완료</option>
+                  <option value="cancelled">취소</option>
+                </select>
+                <select
+                  id="appraisal-result-filter"
+                  class="form-select"
+                  style="
+                    width: auto;
+                    display: inline-block;
+                    margin-right: 10px;
+                  ">
+                  <option value="all">전체 결과</option>
+                  <option value="authentic">정품</option>
+                  <option value="fake">가품</option>
+                  <option value="uncertain">판단불가</option>
+                  <option value="pending">감정대기</option>
+                </select>
+                <button id="create-appraisal-btn" class="btn">
+                  <i class="fas fa-plus"></i> 새 감정 생성
+                </button>
+                <button
+                  id="bulk-action-btn"
+                  class="btn"
+                  style="
+                    margin-left: 10px;
+                    background-color: #3b82f6;
+                    border-color: #3b82f6;
+                  ">
+                  <i class="fas fa-tasks"></i> 일괄 작업
+                </button>
+                <button
+                  id="bulk-delete-btn"
+                  class="btn"
+                  style="
+                    margin-left: 10px;
+                    background-color: #ef4444;
+                    border-color: #ef4444;
+                    display: none;
+                  ">
+                  <i class="fas fa-trash"></i> 다중 삭제
+                </button>
+                <button
+                  id="execute-bulk-delete-btn"
+                  class="btn"
+                  style="
+                    margin-left: 10px;
+                    background-color: #dc2626;
+                    display: none;
+                  ">
+                  <i class="fas fa-trash-alt"></i> 삭제 실행
+                </button>
+              </div>
+            </div>
+            <div class="search-bar">
+              <input
+                type="text"
+                id="appraisal-search"
+                placeholder="인증서번호, 브랜드, 모델명, 이메일 검색" />
+              <button id="appraisal-search-btn">검색</button>
+            </div>
+            <!-- 일괄 작업 선택 UI -->
+            <div
+              id="select-all-container"
+              style="
+                display: none;
+                margin-bottom: 15px;
+                padding: 12px;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                border-radius: 8px;
+                box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+              ">
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                ">
+                <label style="font-weight: 600; color: white; font-size: 1rem">
+                  <input
+                    type="checkbox"
+                    id="select-all-checkbox"
+                    style="
+                      margin-right: 10px;
+                      width: 18px;
+                      height: 18px;
+                      cursor: pointer;
+                    " />
+                  전체 선택
+                </label>
+                <span
+                  style="color: rgba(255, 255, 255, 0.9); font-size: 0.9rem">
+                  <i class="fas fa-info-circle"></i> 원하는 감정을 선택한 후
+                  아래 작업 버튼을 클릭하세요
+                </span>
+              </div>
+            </div>
+            <!-- 일괄 작업 컨트롤 패널 -->
+            <div
+              id="bulk-action-container"
+              style="
+                display: none;
+                margin-bottom: 20px;
+                padding: 20px;
+                background-color: #ffffff;
+                border-radius: 12px;
+                border: 2px solid #e5e7eb;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+              ">
+              <div
+                style="
+                  margin-bottom: 15px;
+                  padding-bottom: 15px;
+                  border-bottom: 2px solid #f3f4f6;
+                ">
+                <h3
+                  style="
+                    margin: 0;
+                    font-size: 1.1rem;
+                    color: #1f2937;
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                  ">
+                  <i class="fas fa-sliders-h" style="color: #3b82f6"></i>
+                  일괄 작업 패널
+                  <span
+                    style="
+                      margin-left: auto;
+                      font-size: 0.9rem;
+                      font-weight: normal;
+                      color: #6b7280;
+                    ">
+                    선택된 항목:
+                    <strong
+                      id="bulk-selected-count"
+                      style="color: #3b82f6; font-size: 1.1rem"
+                      >0</strong
+                    >개
+                  </span>
+                </h3>
+              </div>
+
+              <!-- 작업 버튼 그리드 -->
+              <div
+                style="
+                  display: grid;
+                  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                  gap: 15px;
+                ">
+                <!-- PDF 다운로드 카드 -->
+                <div
+                  style="
+                    padding: 15px;
+                    background: linear-gradient(
+                      135deg,
+                      #10b981 0%,
+                      #059669 100%
+                    );
+                    border-radius: 8px;
+                    box-shadow: 0 2px 4px rgba(16, 185, 129, 0.3);
+                  ">
+                  <div style="margin-bottom: 10px">
+                    <i
+                      class="fas fa-file-pdf"
+                      style="color: white; font-size: 1.5rem"></i>
+                  </div>
+                  <h4
+                    style="margin: 0 0 8px 0; color: white; font-size: 0.95rem">
+                    PDF 다운로드
+                  </h4>
+                  <p
+                    style="
+                      margin: 0 0 12px 0;
+                      color: rgba(255, 255, 255, 0.9);
+                      font-size: 0.8rem;
+                    ">
+                    선택한 감정서를 ZIP으로 다운로드
+                  </p>
+                  <button
+                    type="button"
+                    class="btn"
+                    onclick="executeBulkPdfDownload()"
+                    style="
+                      width: 100%;
+                      padding: 8px 16px;
+                      background-color: rgba(255, 255, 255, 0.2);
+                      border: 2px solid white;
+                      color: white;
+                      font-weight: 600;
+                    "
+                    onmouseover="
+                      this.style.backgroundColor = 'rgba(255, 255, 255, 0.3)'
+                    "
+                    onmouseout="
+                      this.style.backgroundColor = 'rgba(255, 255, 255, 0.2)'
+                    ">
+                    <i class="fas fa-download"></i> 다운로드
+                  </button>
+                </div>
+
+                <!-- 상태 변경 카드 -->
+                <div
+                  style="
+                    padding: 15px;
+                    background: linear-gradient(
+                      135deg,
+                      #3b82f6 0%,
+                      #2563eb 100%
+                    );
+                    border-radius: 8px;
+                    box-shadow: 0 2px 4px rgba(59, 130, 246, 0.3);
+                  ">
+                  <div style="margin-bottom: 10px">
+                    <i
+                      class="fas fa-sync-alt"
+                      style="color: white; font-size: 1.5rem"></i>
+                  </div>
+                  <h4
+                    style="margin: 0 0 8px 0; color: white; font-size: 0.95rem">
+                    상태 변경
+                  </h4>
+                  <select
+                    id="bulk-status-select"
+                    class="form-select"
+                    style="width: 100%; margin-bottom: 10px; font-size: 0.9rem">
+                    <option value="">상태 선택</option>
+                    <option value="pending">접수완료</option>
+                    <option value="in_review">감정중</option>
+                    <option value="completed">완료</option>
+                    <option value="cancelled">취소</option>
+                  </select>
+                  <button
+                    type="button"
+                    class="btn"
+                    onclick="executeBulkStatusChange()"
+                    style="
+                      width: 100%;
+                      padding: 8px 16px;
+                      background-color: rgba(255, 255, 255, 0.2);
+                      border: 2px solid white;
+                      color: white;
+                      font-weight: 600;
+                    "
+                    onmouseover="
+                      this.style.backgroundColor = 'rgba(255, 255, 255, 0.3)'
+                    "
+                    onmouseout="
+                      this.style.backgroundColor = 'rgba(255, 255, 255, 0.2)'
+                    ">
+                    <i class="fas fa-check"></i> 변경
+                  </button>
+                </div>
+
+                <!-- 결과 변경 카드 -->
+                <div
+                  style="
+                    padding: 15px;
+                    background: linear-gradient(
+                      135deg,
+                      #8b5cf6 0%,
+                      #7c3aed 100%
+                    );
+                    border-radius: 8px;
+                    box-shadow: 0 2px 4px rgba(139, 92, 246, 0.3);
+                  ">
+                  <div style="margin-bottom: 10px">
+                    <i
+                      class="fas fa-clipboard-check"
+                      style="color: white; font-size: 1.5rem"></i>
+                  </div>
+                  <h4
+                    style="margin: 0 0 8px 0; color: white; font-size: 0.95rem">
+                    결과 변경
+                  </h4>
+                  <select
+                    id="bulk-result-select"
+                    class="form-select"
+                    style="width: 100%; margin-bottom: 8px; font-size: 0.9rem">
+                    <option value="">결과 선택</option>
+                    <option value="pending">감정대기</option>
+                    <option value="authentic">정품</option>
+                    <option value="fake">가품</option>
+                    <option value="uncertain">판단불가</option>
+                  </select>
+                  <input
+                    type="text"
+                    id="bulk-result-notes"
+                    class="form-input"
+                    placeholder="소견 (선택사항)"
+                    style="
+                      width: 100%;
+                      margin-bottom: 10px;
+                      font-size: 0.85rem;
+                    " />
+                  <button
+                    type="button"
+                    class="btn"
+                    onclick="executeBulkResultChange()"
+                    style="
+                      width: 100%;
+                      padding: 8px 16px;
+                      background-color: rgba(255, 255, 255, 0.2);
+                      border: 2px solid white;
+                      color: white;
+                      font-weight: 600;
+                    "
+                    onmouseover="
+                      this.style.backgroundColor = 'rgba(255, 255, 255, 0.3)'
+                    "
+                    onmouseout="
+                      this.style.backgroundColor = 'rgba(255, 255, 255, 0.2)'
+                    ">
+                    <i class="fas fa-edit"></i> 변경
+                  </button>
+                </div>
+              </div>
+
+              <!-- 안내 메시지 -->
+              <div
+                style="
+                  margin-top: 15px;
+                  padding: 12px;
+                  background-color: #f0f9ff;
+                  border-left: 4px solid #3b82f6;
+                  border-radius: 4px;
+                ">
+                <p style="margin: 0; color: #1e40af; font-size: 0.875rem">
+                  <i class="fas fa-lightbulb" style="margin-right: 8px"></i>
+                  <strong>팁:</strong> 테이블에서 체크박스로 원하는 감정을
+                  선택한 후, 위의 작업 카드에서 원하는 작업을 선택하세요. PDF
+                  다운로드는 최대 100개까지 가능합니다.
+                </p>
+              </div>
+            </div>
+            <div id="appraisals-table-container">
+              <table id="appraisals-table">
+                <thead>
+                  <tr>
+                    <th>감정번호</th>
+                    <th>유형</th>
+                    <th>브랜드/모델명</th>
+                    <th>신청자</th>
+                    <th>상태</th>
+                    <th>결과</th>
+                    <th>신청일</th>
+                    <th>관리</th>
+                  </tr>
+                </thead>
+                <tbody id="appraisals-list">
+                  <!-- 감정 데이터가 JS로 로드됩니다 -->
+                  <tr>
+                    <td colspan="8" style="text-align: center">
+                      감정 데이터를 불러오는 중...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div id="appraisals-pagination" class="pagination">
+              <!-- 페이지네이션이 JS로 생성됩니다 -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 복원 서비스 관리 탭 -->
+        <div id="restorations-tab" class="tab-content">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">복원 서비스 목록</div>
+              <button id="add-restoration-service-btn" class="btn">
+                신규 서비스 추가
+              </button>
+            </div>
+            <div id="restoration-services-table-container">
+              <table id="restoration-services-table">
+                <thead>
+                  <tr>
+                    <th>서비스명</th>
+                    <th>설명</th>
+                    <th>가격(원)</th>
+                    <th>소요기간(일)</th>
+                    <th>상태</th>
+                    <th>관리</th>
+                  </tr>
+                </thead>
+                <tbody id="restoration-services-list">
+                  <!-- 복원 서비스 데이터가 JS로 로드됩니다 -->
+                  <tr>
+                    <td colspan="6" style="text-align: center">
+                      서비스 데이터를 불러오는 중...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- 복원 요청 관리 탭 -->
+        <div id="requests-tab" class="tab-content">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">복원 요청 목록</div>
+              <select
+                id="restoration-request-status-filter"
+                class="form-select"
+                style="width: auto">
+                <option value="all">전체 상태</option>
+                <option value="pending">접수완료</option>
+                <option value="in_progress">진행중</option>
+                <option value="completed">완료</option>
+                <option value="cancelled">취소</option>
+              </select>
+            </div>
+            <div class="search-bar">
+              <input
+                type="text"
+                id="restoration-request-search"
+                placeholder="인증서번호, 브랜드, 모델명, 이메일 검색" />
+              <button id="restoration-request-search-btn">검색</button>
+            </div>
+            <div id="restoration-requests-table-container">
+              <table id="restoration-requests-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>감정 ID</th>
+                    <th>브랜드/모델명</th>
+                    <th>신청자</th>
+                    <th>서비스</th>
+                    <th>상태</th>
+                    <th>신청일</th>
+                    <th>예상완료일</th>
+                    <th>관리</th>
+                  </tr>
+                </thead>
+                <tbody id="restoration-requests-list">
+                  <!-- 복원 요청 데이터가 JS로 로드됩니다 -->
+                  <tr>
+                    <td colspan="9" style="text-align: center">
+                      복원 요청 데이터를 불러오는 중...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div id="restoration-requests-pagination" class="pagination">
+              <!-- 페이지네이션이 JS로 생성됩니다 -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 정품 구별법 관리 탭 -->
+        <div id="authenticity-guides-tab" class="tab-content">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">정품 구별법 목록</div>
+              <div>
+                <select
+                  id="authenticity-guide-brand-filter"
+                  class="form-select"
+                  style="width: auto; margin-right: 10px">
+                  <option value="all">전체 브랜드</option>
+                  <option value="루이비통">루이비통</option>
+                  <option value="샤넬">샤넬</option>
+                  <option value="에르메스">에르메스</option>
+                  <option value="구찌">구찌</option>
+                  <option value="프라다">프라다</option>
+                </select>
+                <button id="add-authenticity-guide-btn" class="btn">
+                  신규 구별법 추가
+                </button>
+              </div>
+            </div>
+            <div id="authenticity-guides-table-container">
+              <table id="authenticity-guides-table">
+                <thead>
+                  <tr>
+                    <th>제목</th>
+                    <th>구별법 유형</th>
+                    <th>설명</th>
+                    <th>이미지</th>
+                    <th>상태</th>
+                    <th>관리</th>
+                  </tr>
+                </thead>
+                <tbody id="authenticity-guides-list">
+                  <!-- 정품 구별법 데이터가 JS로 로드됩니다 -->
+                  <tr>
+                    <td colspan="6" style="text-align: center">
+                      정품 구별법 데이터를 불러오는 중...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="banners-tab" class="tab-content">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">메인 배너 목록</div>
+              <div>
+                <select
+                  id="banner-status-filter"
+                  class="form-select"
+                  style="width: auto; margin-right: 10px">
+                  <option value="all">전체 상태</option>
+                  <option value="true">활성화</option>
+                  <option value="false">비활성화</option>
+                </select>
+                <button id="add-banner-btn" class="btn">신규 배너 추가</button>
+              </div>
+            </div>
+            <div id="banners-table-container">
+              <table id="banners-table">
+                <thead>
+                  <tr>
+                    <th>제목</th>
+                    <th>부제목</th>
+                    <th>설명</th>
+                    <th>배너 이미지</th>
+                    <th>버튼 텍스트</th>
+                    <th>정렬 순서</th>
+                    <th>상태</th>
+                    <th>관리</th>
+                  </tr>
+                </thead>
+                <tbody id="banners-list">
+                  <!-- 배너 데이터가 JS로 로드됩니다 -->
+                  <tr>
+                    <td colspan="8" style="text-align: center">
+                      배너 데이터를 불러오는 중...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- 회원 관리 탭 -->
+        <div id="users-tab" class="tab-content">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">회원 목록</div>
+              <select
+                id="user-tier-filter"
+                class="form-select"
+                style="width: auto">
+                <option value="all">전체 등급</option>
+                <option value="까사트레이드 회원">까사트레이드 회원</option>
+                <option value="제휴사 회원">제휴사 회원</option>
+                <option value="일반회원">일반회원</option>
+              </select>
+            </div>
+            <div class="search-bar">
+              <input
+                type="text"
+                id="user-search"
+                placeholder="아이디, 이메일, 회사명 검색" />
+              <button id="user-search-btn">검색</button>
+            </div>
+            <div id="users-table-container">
+              <table id="users-table">
+                <thead>
+                  <tr>
+                    <th>아이디</th>
+                    <th>회사명</th>
+                    <th>이메일</th>
+                    <th>등급</th>
+                    <th>크레딧</th>
+                    <th>가입일</th>
+                    <th>관리</th>
+                  </tr>
+                </thead>
+                <tbody id="users-list">
+                  <!-- 회원 데이터가 JS로 로드됩니다 -->
+                  <tr>
+                    <td colspan="7" style="text-align: center">
+                      회원 데이터를 불러오는 중...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div id="users-pagination" class="pagination">
+              <!-- 페이지네이션이 JS로 생성됩니다 -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 결제 관리 탭 -->
+        <div id="payments-tab" class="tab-content">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">결제 내역</div>
+              <div>
+                <select
+                  id="payment-status-filter"
+                  class="form-select"
+                  style="
+                    width: auto;
+                    display: inline-block;
+                    margin-right: 10px;
+                  ">
+                  <option value="all">전체 상태</option>
+                  <option value="pending">처리중</option>
+                  <option value="ready">결제 대기</option>
+                  <option value="completed">완료</option>
+                  <option value="failed">실패</option>
+                  <option value="cancelled">취소</option>
+                  <option value="vbank_ready">가상계좌 발급</option>
+                  <option value="vbank_expired">가상계좌 만료</option>
+                </select>
+                <select
+                  id="payment-type-filter"
+                  class="form-select"
+                  style="width: auto; display: inline-block">
+                  <option value="all">전체 유형</option>
+                  <option value="quicklink_subscription">퀵링크 구독</option>
+                  <option value="certificate_issue">감정서 발급</option>
+                  <option value="restoration_service">복원 서비스</option>
+                </select>
+              </div>
+            </div>
+            <div class="search-bar">
+              <input
+                type="text"
+                id="payment-search"
+                placeholder="주문번호, 이메일, 회사명 검색" />
+              <button id="payment-search-btn">검색</button>
+            </div>
+            <div id="payments-table-container">
+              <table id="payments-table">
+                <thead>
+                  <tr>
+                    <th>주문번호</th>
+                    <th>회원정보</th>
+                    <th>상품유형</th>
+                    <th>상품명</th>
+                    <th>금액(원)</th>
+                    <th>상태</th>
+                    <th>결제일</th>
+                    <th>관리</th>
+                  </tr>
+                </thead>
+                <tbody id="payments-list">
+                  <!-- 결제 데이터가 JS로 로드됩니다 -->
+                  <tr>
+                    <td colspan="8" style="text-align: center">
+                      결제 데이터를 불러오는 중...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div id="payments-pagination" class="pagination">
+              <!-- 페이지네이션이 JS로 생성됩니다 -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 감정 상세/수정 모달 -->
+    <div id="appraisal-detail-modal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title">감정 상세 정보</h2>
+          <button
+            class="modal-close"
+            onclick="closeModal('appraisal-detail-modal')">
+            &times;
+          </button>
+        </div>
+        <div id="appraisal-detail-content">
+          <!-- 감정 상세 정보와 수정 폼이 JS로 로드됩니다 -->
+        </div>
+      </div>
+    </div>
+
+    <!-- 감정 생성 모달 -->
+    <div id="create-appraisal-modal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title">새 감정 생성</h2>
+          <button
+            class="modal-close"
+            onclick="closeModal('create-appraisal-modal')">
+            &times;
+          </button>
+        </div>
+        <form id="create-appraisal-form">
+          <div class="form-group">
+            <label for="create-user-id" class="form-label">사용자 ID *</label>
+            <div style="display: flex; gap: 10px">
+              <input
+                type="text"
+                id="create-user-id"
+                class="form-input"
+                placeholder="사용자 ID 입력"
+                required
+                style="flex: 1" />
+              <button
+                type="button"
+                class="btn btn-outline"
+                onclick="searchUsers()">
+                사용자 검색
+              </button>
+            </div>
+            <div id="user-search-results" style="margin-top: 10px"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="create-certificate-number" class="form-label"
+              >감정 번호 (선택사항)</label
+            >
+            <input
+              type="text"
+              id="create-certificate-number"
+              class="form-input"
+              placeholder="예: CAS014312 (비워두면 자동 생성)"
+              pattern="^CAS\d{6}$"
+              title="CAS + 숫자 형태여야 합니다 (예: CAS014312)" />
+            <small style="color: #666"
+              >비워두면 자동으로 생성됩니다. 직접 입력시 CAS + 숫자 형태</small
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="create-tccode" class="form-label"
+              >TC코드 (선택사항)</label
+            >
+            <input
+              type="text"
+              id="create-tccode"
+              class="form-input"
+              placeholder="TC코드 입력 (예: TC12345)" />
+            <small style="color: #666">제품 고유 식별 코드</small>
+          </div>
+
+          <div class="form-group">
+            <label for="create-appraisal-type" class="form-label"
+              >감정 유형 *</label
+            >
+            <select id="create-appraisal-type" class="form-select" required>
+              <option value="">감정 유형 선택</option>
+              <option value="quicklink">퀵링크 감정</option>
+              <option value="offline">오프라인 감정</option>
+              <option value="from_auction">경매장 연계 감정</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="create-brand" class="form-label">브랜드 *</label>
+            <input
+              type="text"
+              id="create-brand"
+              class="form-input"
+              placeholder="예: 루이비통, 샤넬, 에르메스 등"
+              required />
+          </div>
+
+          <div class="form-group">
+            <label for="create-model-name" class="form-label">모델명 *</label>
+            <input
+              type="text"
+              id="create-model-name"
+              class="form-input"
+              placeholder="상품의 모델명 입력"
+              required />
+          </div>
+
+          <div class="form-group">
+            <label for="create-category" class="form-label">카테고리 *</label>
+            <select id="create-category" class="form-select" required>
+              <option value="">카테고리 선택</option>
+              <option value="가방">가방</option>
+              <option value="지갑">지갑</option>
+              <option value="신발">신발</option>
+              <option value="의류">의류</option>
+              <option value="시계">시계</option>
+              <option value="액세서리">액세서리</option>
+              <option value="기타">기타</option>
+            </select>
+          </div>
+
+          <!-- 퀵링크 전용 필드 -->
+          <div id="quicklink-fields" style="display: none">
+            <div class="form-group">
+              <label for="create-product-link" class="form-label"
+                >상품 링크 *</label
+              >
+              <input
+                type="url"
+                id="create-product-link"
+                class="form-input"
+                placeholder="https://..." />
+            </div>
+
+            <div class="form-group">
+              <label for="create-platform" class="form-label">플랫폼</label>
+              <input
+                type="text"
+                id="create-platform"
+                class="form-input"
+                placeholder="예: 네이버쇼핑, 당근마켓 등" />
+            </div>
+          </div>
+
+          <!-- 오프라인 전용 필드 -->
+          <div id="offline-fields" style="display: none">
+            <div class="form-group">
+              <label for="create-purchase-year" class="form-label"
+                >구매연도</label
+              >
+              <input
+                type="number"
+                id="create-purchase-year"
+                class="form-input"
+                placeholder="예: 2020"
+                min="1980"
+                max="2025" />
+            </div>
+
+            <div class="form-group">
+              <label for="create-components" class="form-label">구성품</label>
+              <div id="components-container">
+                <div style="margin-bottom: 10px">
+                  <input
+                    type="text"
+                    class="form-input component-input"
+                    placeholder="구성품 입력 (예: 본체, 더스트백, 보증서 등)"
+                    style="margin-bottom: 5px" />
+                </div>
+              </div>
+              <button
+                type="button"
+                class="btn btn-outline"
+                onclick="addComponentInput()">
+                구성품 추가
+              </button>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">배송 정보</label>
+              <div
+                style="
+                  display: grid;
+                  grid-template-columns: 1fr 1fr;
+                  gap: 10px;
+                  margin-bottom: 10px;
+                ">
+                <input
+                  type="text"
+                  id="create-delivery-name"
+                  class="form-input"
+                  placeholder="수령인명" />
+                <input
+                  type="tel"
+                  id="create-delivery-phone"
+                  class="form-input"
+                  placeholder="연락처" />
+              </div>
+              <div
+                style="
+                  display: grid;
+                  grid-template-columns: 150px 1fr;
+                  gap: 10px;
+                  margin-bottom: 10px;
+                ">
+                <input
+                  type="text"
+                  id="create-delivery-zipcode"
+                  class="form-input"
+                  placeholder="우편번호" />
+                <input
+                  type="text"
+                  id="create-delivery-address1"
+                  class="form-input"
+                  placeholder="기본 주소" />
+              </div>
+              <input
+                type="text"
+                id="create-delivery-address2"
+                class="form-input"
+                placeholder="상세 주소" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="create-remarks" class="form-label">비고</label>
+            <textarea
+              id="create-remarks"
+              class="form-textarea"
+              placeholder="특이사항이나 추가 요청사항을 입력하세요"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="create-appraisal-images" class="form-label"
+              >감정 이미지 업로드 (선택사항)</label
+            >
+            <input
+              type="file"
+              id="create-appraisal-images"
+              multiple
+              accept="image/*" />
+            <small style="color: #666; display: block; margin-top: 5px">
+              감정에 필요한 이미지들을 업로드할 수 있습니다. (여러 장 선택 가능)
+            </small>
+            <div
+              id="create-images-preview"
+              style="
+                margin-top: 10px;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+              ">
+              <!-- 선택된 이미지 미리보기가 여기에 표시됩니다 -->
+            </div>
+          </div>
+
+          <div style="margin-top: 20px; text-align: right">
+            <button
+              type="button"
+              class="btn btn-outline"
+              onclick="closeModal('create-appraisal-modal')">
+              취소
+            </button>
+            <button type="submit" class="btn" style="margin-left: 10px">
+              감정 생성
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- 사용자 검색 모달 -->
+    <div id="user-search-modal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title">사용자 검색</h2>
+          <button class="modal-close" onclick="closeModal('user-search-modal')">
+            &times;
+          </button>
+        </div>
+        <div class="search-bar">
+          <input
+            type="text"
+            id="user-search-input"
+            placeholder="아이디, 이메일, 회사명으로 검색" />
+          <button onclick="performUserSearch()">검색</button>
+        </div>
+        <div id="user-search-list" style="max-height: 400px; overflow-y: auto">
+          <!-- 검색 결과가 여기에 표시됩니다 -->
+        </div>
+      </div>
+    </div>
+
+    <!-- 복원 서비스 추가/수정 모달 -->
+    <div id="restoration-service-modal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="restoration-service-modal-title">
+            복원 서비스 추가
+          </h2>
+          <button
+            class="modal-close"
+            onclick="closeModal('restoration-service-modal')">
+            &times;
+          </button>
+        </div>
+        <form id="restoration-service-form">
+          <input type="hidden" id="restoration-service-id" />
+          <div class="form-group">
+            <label for="restoration-service-name" class="form-label"
+              >서비스명</label
+            >
+            <input
+              type="text"
+              id="restoration-service-name"
+              class="form-input"
+              required />
+          </div>
+          <div class="form-group">
+            <label for="restoration-service-description" class="form-label"
+              >서비스 설명</label
+            >
+            <textarea
+              id="restoration-service-description"
+              class="form-textarea"
+              required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="restoration-service-price" class="form-label"
+              >가격</label
+            >
+            <input
+              type="text"
+              id="restoration-service-price"
+              class="form-input"
+              placeholder="예: 50000, 70,000원부터 ~, 견적 문의"
+              required />
+          </div>
+          <div class="form-group">
+            <label for="restoration-service-days" class="form-label"
+              >예상 소요일</label
+            >
+            <input
+              type="text"
+              id="restoration-service-days"
+              class="form-input"
+              placeholder="예: 7일, 7~10일, 2주 정도"
+              required />
+          </div>
+          <div class="form-group">
+            <label for="restoration-service-before-image" class="form-label"
+              >복원 전 이미지</label
+            >
+            <input
+              type="file"
+              id="restoration-service-before-image"
+              accept="image/*" />
+            <div id="before-image-preview" style="margin-top: 10px"></div>
+          </div>
+          <div class="form-group">
+            <label for="restoration-service-after-image" class="form-label"
+              >복원 후 이미지</label
+            >
+            <input
+              type="file"
+              id="restoration-service-after-image"
+              accept="image/*" />
+            <div id="after-image-preview" style="margin-top: 10px"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">활성화 상태</label>
+            <label style="margin-right: 20px">
+              <input
+                type="radio"
+                name="restoration-service-active"
+                value="true"
+                checked />
+              활성화
+            </label>
+            <label>
+              <input
+                type="radio"
+                name="restoration-service-active"
+                value="false" />
+              비활성화
+            </label>
+          </div>
+          <div style="margin-top: 20px; text-align: right">
+            <button
+              type="button"
+              class="btn btn-outline"
+              onclick="closeModal('restoration-service-modal')">
+              취소
+            </button>
+            <button type="submit" class="btn" style="margin-left: 10px">
+              저장
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- 복원 요청 상세/수정 모달 -->
+    <div id="restoration-request-detail-modal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title">복원 요청 상세 정보</h2>
+          <button
+            class="modal-close"
+            onclick="closeModal('restoration-request-detail-modal')">
+            &times;
+          </button>
+        </div>
+        <div id="restoration-request-detail-content">
+          <!-- 복원 요청 상세 정보와 수정 폼이 JS로 로드됩니다 -->
+        </div>
+      </div>
+    </div>
+
+    <!-- 정품 구별법 추가/수정 모달 -->
+    <div id="authenticity-guide-modal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="authenticity-guide-modal-title">
+            정품 구별법 추가
+          </h2>
+          <button
+            class="modal-close"
+            onclick="closeModal('authenticity-guide-modal')">
+            &times;
+          </button>
+        </div>
+        <form id="authenticity-guide-form">
+          <input type="hidden" id="authenticity-guide-id" />
+          <div class="form-group">
+            <label for="authenticity-guide-brand" class="form-label"
+              >브랜드</label
+            >
+            <select id="authenticity-guide-brand" class="form-select" required>
+              <option value="">브랜드 선택</option>
+              <option value="루이비통">루이비통</option>
+              <option value="샤넬">샤넬</option>
+              <option value="에르메스">에르메스</option>
+              <option value="구찌">구찌</option>
+              <option value="프라다">프라다</option>
+              <option value="기타">기타</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="authenticity-guide-type" class="form-label"
+              >구별법 유형</label
+            >
+            <input
+              type="text"
+              id="authenticity-guide-type"
+              class="form-input"
+              placeholder="예: 로고 비교, 가죽 질감, 스티치 패턴 등"
+              required />
+          </div>
+          <div class="form-group">
+            <label for="authenticity-guide-title" class="form-label"
+              >제목</label
+            >
+            <input
+              type="text"
+              id="authenticity-guide-title"
+              class="form-input"
+              required />
+          </div>
+          <div class="form-group">
+            <label for="authenticity-guide-description" class="form-label"
+              >설명</label
+            >
+            <textarea
+              id="authenticity-guide-description"
+              class="form-textarea"
+              required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="authenticity-guide-authentic-image" class="form-label"
+              >정품 이미지</label
+            >
+            <input
+              type="file"
+              id="authenticity-guide-authentic-image"
+              accept="image/*" />
+            <div id="authentic-image-preview" style="margin-top: 10px"></div>
+          </div>
+          <div class="form-group">
+            <label for="authenticity-guide-fake-image" class="form-label"
+              >가품 이미지</label
+            >
+            <input
+              type="file"
+              id="authenticity-guide-fake-image"
+              accept="image/*" />
+            <div id="fake-image-preview" style="margin-top: 10px"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">활성화 상태</label>
+            <label style="margin-right: 20px">
+              <input
+                type="radio"
+                name="authenticity-guide-active"
+                value="true"
+                checked />
+              활성화
+            </label>
+            <label>
+              <input
+                type="radio"
+                name="authenticity-guide-active"
+                value="false" />
+              비활성화
+            </label>
+          </div>
+          <div style="margin-top: 20px; text-align: right">
+            <button
+              type="button"
+              class="btn btn-outline"
+              onclick="closeModal('authenticity-guide-modal')">
+              취소
+            </button>
+            <button type="submit" class="btn" style="margin-left: 10px">
+              저장
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- 회원 정보 수정 모달 -->
+    <div id="user-edit-modal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title">회원 정보 수정</h2>
+          <button class="modal-close" onclick="closeModal('user-edit-modal')">
+            &times;
+          </button>
+        </div>
+        <form id="user-edit-form">
+          <input type="hidden" id="user-edit-id" />
+          <div class="form-group">
+            <label for="user-edit-tier" class="form-label">회원 등급</label>
+            <select id="user-edit-tier" class="form-select" required>
+              <option value="일반회원">일반회원</option>
+              <option value="까사트레이드 회원">까사트레이드 회원</option>
+              <option value="제휴사 회원">제휴사 회원</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="user-edit-credits" class="form-label"
+              >퀵링크 크레딧</label
+            >
+            <input
+              type="number"
+              id="user-edit-credits"
+              class="form-input"
+              required />
+          </div>
+          <div class="form-group">
+            <label for="user-edit-monthly-limit" class="form-label"
+              >월 이용 한도</label
+            >
+            <input
+              type="number"
+              id="user-edit-monthly-limit"
+              class="form-input"
+              required />
+          </div>
+          <div class="form-group">
+            <label for="user-edit-offline-fee" class="form-label"
+              >오프라인 감정 수수료</label
+            >
+            <input
+              type="number"
+              id="user-edit-offline-fee"
+              class="form-input"
+              required />
+          </div>
+          <div class="form-group">
+            <label for="user-edit-subscription-type" class="form-label"
+              >구독 유형</label
+            >
+            <select
+              id="user-edit-subscription-type"
+              class="form-select"
+              required>
+              <option value="free">무료</option>
+              <option value="paid">유료</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="user-edit-expires-at" class="form-label"
+              >구독 만료일</label
+            >
+            <input type="date" id="user-edit-expires-at" class="form-input" />
+          </div>
+          <div style="margin-top: 20px; text-align: right">
+            <button
+              type="button"
+              class="btn btn-outline"
+              onclick="closeModal('user-edit-modal')">
+              취소
+            </button>
+            <button type="submit" class="btn" style="margin-left: 10px">
+              저장
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- 결제 상세 모달 -->
+    <div id="payment-detail-modal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title">결제 상세 정보</h2>
+          <button
+            class="modal-close"
+            onclick="closeModal('payment-detail-modal')">
+            &times;
+          </button>
+        </div>
+        <div id="payment-detail-content">
+          <!-- 결제 상세 정보가 JS로 로드됩니다 -->
+        </div>
+      </div>
+    </div>
+
+    <!-- 배너 모달 부분만 수정 -->
+    <div id="banner-modal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="banner-modal-title">배너 추가</h2>
+          <button class="modal-close" onclick="closeModal('banner-modal')">
+            &times;
+          </button>
+        </div>
+        <form id="banner-form">
+          <input type="hidden" id="banner-id" />
+          <div class="form-group">
+            <label for="banner-title" class="form-label">제목</label>
+            <input
+              type="text"
+              id="banner-title"
+              class="form-input"
+              placeholder="예: 정확한" />
+          </div>
+          <div class="form-group">
+            <label for="banner-subtitle" class="form-label">부제목</label>
+            <input
+              type="text"
+              id="banner-subtitle"
+              class="form-input"
+              placeholder="예: 명품감정" />
+          </div>
+          <div class="form-group">
+            <label for="banner-description" class="form-label">설명</label>
+            <textarea
+              id="banner-description"
+              class="form-textarea"
+              placeholder="배너에 표시될 설명 텍스트를 입력하세요"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="banner-image" class="form-label">배너 이미지</label>
+            <input type="file" id="banner-image" accept="image/*" />
+            <small style="color: #666"
+              >권장 크기: 1920x650px 또는 비슷한 비율</small
+            >
+            <div id="banner-image-preview" style="margin-top: 10px"></div>
+          </div>
+          <div class="form-group">
+            <label for="banner-button-text" class="form-label"
+              >버튼 텍스트</label
+            >
+            <input
+              type="text"
+              id="banner-button-text"
+              class="form-input"
+              placeholder="예: 감정 신청하기" />
+          </div>
+          <div class="form-group">
+            <label for="banner-button-link" class="form-label">버튼 링크</label>
+            <input
+              type="text"
+              id="banner-button-link"
+              class="form-input"
+              placeholder="예: /appr/request" />
+          </div>
+          <div class="form-group">
+            <label for="banner-display-order" class="form-label"
+              >정렬 순서</label
+            >
+            <input
+              type="number"
+              id="banner-display-order"
+              class="form-input"
+              placeholder="0"
+              min="0"
+              value="0" />
+            <small style="color: #666">낮은 숫자일수록 먼저 표시됩니다</small>
+          </div>
+          <div class="form-group">
+            <label class="form-label">활성화 상태</label>
+            <label style="margin-right: 20px">
+              <input type="radio" name="banner-active" value="true" checked />
+              활성화
+            </label>
+            <label>
+              <input type="radio" name="banner-active" value="false" />
+              비활성화
+            </label>
+          </div>
+          <div style="margin-top: 20px; text-align: right">
+            <button
+              type="button"
+              class="btn btn-outline"
+              onclick="closeModal('banner-modal')">
+              취소
+            </button>
+            <button type="submit" class="btn" style="margin-left: 10px">
+              저장
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- JS 파일 로드 -->
+    <script src="/js/admin/common.js"></script>
+    <script src="/js/appr-admin/appraisals.js"></script>
+    <script src="/js/appr-admin/restorations.js"></script>
+    <script src="/js/appr-admin/requests.js"></script>
+    <script src="/js/appr-admin/authenticity-guides.js"></script>
+    <script src="/js/appr-admin/banners.js"></script>
+    <script src="/js/appr-admin/users.js"></script>
+    <script src="/js/appr-admin/payments.js"></script>
+
+    <script>
+      // 기본 설정 및 전역 함수
+      document.addEventListener("DOMContentLoaded", function () {
+        // 페이지 로드 시 기본 탭(감정 관리) 활성화
+        loadAppraisalList();
+
+        // 관리자 정보 로드
+        loadAdminInfo();
+
+        // 탭 전환 이벤트 리스너 설정
+        document.querySelectorAll(".nav-tabs a").forEach((tab) => {
+          tab.addEventListener("click", function (e) {
+            e.preventDefault();
+            switchTab(this.getAttribute("data-tab"));
+          });
+        });
+      });
+
+      // 관리자 정보 로드
+      function loadAdminInfo() {
+        fetch("/api/auth/user")
+          .then((response) => response.json())
+          .then((data) => {
+            if (data.user) {
+              document.getElementById("admin-name").textContent = data.user.id;
+            }
+          })
+          .catch((error) => console.error("Error loading admin info:", error));
+      }
+
+      // 탭 전환 함수
+      function switchTab(tabId) {
+        // 모든 탭 비활성화
+        document.querySelectorAll(".nav-tabs a").forEach((tab) => {
+          tab.classList.remove("active");
+        });
+        document.querySelectorAll(".tab-content").forEach((content) => {
+          content.classList.remove("active");
+        });
+
+        // 선택한 탭 활성화
+        document
+          .querySelector(`.nav-tabs a[data-tab="${tabId}"]`)
+          .classList.add("active");
+        document.getElementById(`${tabId}-tab`).classList.add("active");
+
+        // 페이지 제목 업데이트
+        const titles = {
+          appraisals: "감정 관리",
+          restorations: "복원 서비스 관리",
+          requests: "복원 요청 관리",
+          banners: "배너 관리",
+          "authenticity-guides": "정품 구별법 관리",
+          users: "회원 관리",
+          payments: "결제 관리",
+        };
+        document.getElementById("page-title").textContent = titles[tabId];
+
+        // 탭에 해당하는 데이터 로드
+        switch (tabId) {
+          case "appraisals":
+            loadAppraisalList();
+            break;
+          case "restorations":
+            loadRestorationServiceList();
+            break;
+          case "requests":
+            loadRestorationRequestList();
+            break;
+          case "banners": // 추가
+            loadBannerList();
+            break;
+          case "authenticity-guides":
+            loadAuthenticityGuides();
+            break;
+          case "users":
+            loadUserList();
+            break;
+          case "payments":
+            loadPaymentList();
+            break;
+        }
+      }
+
+      // 모달 열기/닫기 함수
+      function openModal(modalId) {
+        document.getElementById(modalId).style.display = "flex";
+      }
+
+      function closeModal(modalId) {
+        document.getElementById(modalId).style.display = "none";
+      }
+
+      // 날짜 포맷 유틸리티 함수
+      function formatDate(dateString) {
+        if (!dateString) return "-";
+        const date = new Date(dateString);
+        return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(
+          2,
+          "0",
+        )}-${String(date.getDate()).padStart(2, "0")}`;
+      }
+
+      // 상태 표시 배지 생성 유틸리티 함수
+      function getStatusBadge(status) {
+        const statusMap = {
+          pending: { class: "badge-info", text: "접수완료" },
+          in_review: { class: "badge-warning", text: "감정중" },
+          in_progress: { class: "badge-warning", text: "진행중" },
+          completed: { class: "badge-success", text: "완료" },
+          cancelled: { class: "badge-error", text: "취소" },
+          authentic: { class: "badge-success", text: "정품" },
+          fake: { class: "badge-error", text: "가품" },
+          uncertain: { class: "badge-warning", text: "판단불가" },
+          ready: { class: "badge-info", text: "결제 대기" },
+          failed: { class: "badge-error", text: "실패" },
+          vbank_ready: { class: "badge-info", text: "가상계좌 발급" },
+          vbank_expired: { class: "badge-error", text: "가상계좌 만료" },
+        };
+
+        const badgeInfo = statusMap[status] || {
+          class: "badge-info",
+          text: status,
+        };
+        return `<span class="badge ${badgeInfo.class}">${badgeInfo.text}</span>`;
+      }
+
+      // 페이지네이션 생성 유틸리티 함수
+      function createPagination(
+        currentPage,
+        totalPages,
+        callback,
+        containerId,
+      ) {
+        const container = document.getElementById(containerId);
+        if (!container) {
+          console.error("Pagination container not found:", containerId);
+          return;
+        }
+
+        container.innerHTML = "";
+
+        if (totalPages <= 1) return;
+
+        // 처음 페이지
+        if (currentPage > 1) {
+          const firstLink = document.createElement("a");
+          firstLink.href = "#";
+          firstLink.classList.add("pagination-item");
+          firstLink.textContent = "«";
+          firstLink.addEventListener("click", () => callback(1));
+          container.appendChild(firstLink);
+        }
+
+        // -10 버튼 (10페이지 이상일 때만 표시)
+        if (totalPages >= 10) {
+          const prev10Link = document.createElement("a");
+          prev10Link.href = "#";
+          prev10Link.classList.add("pagination-item", "page-jump");
+          prev10Link.textContent = "-10";
+          prev10Link.title = "10페이지 이전으로";
+          if (currentPage <= 10) {
+            prev10Link.classList.add("disabled");
+            prev10Link.style.opacity = "0.5";
+            prev10Link.style.cursor = "not-allowed";
+          } else {
+            prev10Link.addEventListener("click", (e) => {
+              e.preventDefault();
+              const targetPage = Math.max(1, currentPage - 10);
+              callback(targetPage);
+            });
+          }
+          container.appendChild(prev10Link);
+        }
+
+        // 이전 페이지
+        if (currentPage > 1) {
+          const prevLink = document.createElement("a");
+          prevLink.href = "#";
+          prevLink.classList.add("pagination-item");
+          prevLink.textContent = "‹";
+          prevLink.addEventListener("click", () => callback(currentPage - 1));
+          container.appendChild(prevLink);
+        }
+
+        // 페이지 범위 계산 (최대 5개)
+        let startPage = Math.max(1, currentPage - 2);
+        let endPage = Math.min(totalPages, startPage + 4);
+
+        if (endPage - startPage < 4) {
+          startPage = Math.max(1, endPage - 4);
+        }
+
+        // 페이지 번호
+        for (let i = startPage; i <= endPage; i++) {
+          const pageLink = document.createElement("a");
+          pageLink.href = "#";
+          pageLink.classList.add("pagination-item");
+          if (i === currentPage) {
+            pageLink.classList.add("active");
+          }
+          pageLink.textContent = i;
+          pageLink.addEventListener("click", () => callback(i));
+          container.appendChild(pageLink);
+        }
+
+        // 다음 페이지
+        if (currentPage < totalPages) {
+          const nextLink = document.createElement("a");
+          nextLink.href = "#";
+          nextLink.classList.add("pagination-item");
+          nextLink.textContent = "›";
+          nextLink.addEventListener("click", () => callback(currentPage + 1));
+          container.appendChild(nextLink);
+        }
+
+        // +10 버튼 (10페이지 이상일 때만 표시)
+        if (totalPages >= 10) {
+          const next10Link = document.createElement("a");
+          next10Link.href = "#";
+          next10Link.classList.add("pagination-item", "page-jump");
+          next10Link.textContent = "+10";
+          next10Link.title = "10페이지 다음으로";
+          if (currentPage > totalPages - 10) {
+            next10Link.classList.add("disabled");
+            next10Link.style.opacity = "0.5";
+            next10Link.style.cursor = "not-allowed";
+          } else {
+            next10Link.addEventListener("click", (e) => {
+              e.preventDefault();
+              const targetPage = Math.min(totalPages, currentPage + 10);
+              callback(targetPage);
+            });
+          }
+          container.appendChild(next10Link);
+        }
+
+        // 마지막 페이지
+        if (currentPage < totalPages) {
+          const lastLink = document.createElement("a");
+          lastLink.href = "#";
+          lastLink.classList.add("pagination-item");
+          lastLink.textContent = "»";
+          lastLink.addEventListener("click", () => callback(totalPages));
+          container.appendChild(lastLink);
+        }
+      }
+
+      // 오류 처리 유틸리티 함수
+      function showError(message) {
+        alert(message || "오류가 발생했습니다. 다시 시도해주세요.");
+      }
+
+      // 이미지 미리보기 유틸리티 함수
+      function createImagePreview(file, previewElement) {
+        if (!file) {
+          previewElement.innerHTML = "";
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          previewElement.innerHTML = `<img src="${e.target.result}" style="max-width: 100%; max-height: 200px;">`;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      // 실시간 폼 데이터 검증 유틸리티 함수
+      function validateForm(formId, validationRules) {
+        const form = document.getElementById(formId);
+        const elements = form.elements;
+
+        for (const field in validationRules) {
+          if (elements[field]) {
+            const value = elements[field].value;
+            const rule = validationRules[field];
+
+            if (rule.required && !value) {
+              return {
+                isValid: false,
+                message: `${rule.label || field}은(는) 필수 항목입니다.`,
+              };
+            }
+
+            if (rule.min && value < rule.min) {
+              return {
+                isValid: false,
+                message: `${rule.label || field}은(는) ${
+                  rule.min
+                } 이상이어야 합니다.`,
+              };
+            }
+
+            if (rule.max && value > rule.max) {
+              return {
+                isValid: false,
+                message: `${rule.label || field}은(는) ${
+                  rule.max
+                } 이하여야 합니다.`,
+              };
+            }
+          }
+        }
+
+        return { isValid: true };
+      }
+
+      // 알림 표시 유틸리티 함수
+      function showAlert(
+        message,
+        type = "success",
+        container = "main-content",
+      ) {
+        const alertDiv = document.createElement("div");
+        alertDiv.className = `alert alert-${type}`;
+        alertDiv.textContent = message;
+
+        const containerElement = document.querySelector(`.${container}`);
+        containerElement.insertBefore(alertDiv, containerElement.firstChild);
+
+        // 3초 후 알림 자동 제거
+        setTimeout(() => {
+          alertDiv.remove();
+        }, 3000);
+      }
+    </script>
+  </body>
+</html>

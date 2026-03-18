@@ -1,0 +1,613 @@
+<!-- pages/appr/signup.html -->
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>회원가입 - CAS 명품감정시스템</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Montserrat:wght@500;600;700&display=swap"
+      rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+      /* 기본 스타일 (signin.html과 동일) */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Noto Sans KR", sans-serif;
+        color: #333;
+        line-height: 1.6;
+        background-color: #fff;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* 헤더 스타일 */
+      header {
+        background-color: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .header-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 0;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .header-left {
+        display: flex;
+        align-items: center;
+        gap: 40px;
+      }
+
+      .logo {
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: #1a2a3a;
+        text-decoration: none;
+        letter-spacing: -0.5px;
+        display: flex;
+        align-items: center;
+      }
+
+      .nav-desktop {
+        display: none;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: nowrap;
+        justify-content: flex-end;
+      }
+
+      .nav-desktop a {
+        color: #333;
+        text-decoration: none;
+        font-weight: 500;
+        white-space: nowrap;
+        padding: 8px 12px;
+        border-radius: 6px;
+        transition: all 0.3s ease;
+        font-size: 0.95rem;
+      }
+
+      .nav-desktop a:hover {
+        color: #666;
+        background-color: rgba(0, 0, 0, 0.05);
+      }
+
+      .mobile-menu-btn {
+        display: block;
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+      }
+
+      .mobile-menu {
+        display: none;
+        position: fixed;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background-color: #fff;
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        z-index: 999;
+      }
+
+      .mobile-menu a {
+        display: block;
+        padding: 15px 20px;
+        color: #4a5568;
+        text-decoration: none;
+        border-bottom: 1px solid #e2e8f0;
+      }
+
+      .mobile-menu a:last-child {
+        border-bottom: none;
+      }
+
+      /* 회원가입 폼 스타일 */
+      .signup-container {
+        max-width: 500px;
+        margin: 60px auto;
+        padding: 40px;
+        background-color: #fff;
+        border-radius: 12px;
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+      }
+
+      .signup-container h2 {
+        text-align: center;
+        font-size: 2rem;
+        color: #1a2a3a;
+        margin-bottom: 30px;
+      }
+
+      .success-message {
+        background-color: #d1fae5;
+        color: #065f46;
+        border: 1px solid #a7f3d0;
+        padding: 12px;
+        border-radius: 6px;
+        margin-bottom: 20px;
+        font-size: 0.9rem;
+        text-align: center;
+      }
+
+      .error-message {
+        background-color: #fee2e2;
+        color: #b91c1c;
+        border: 1px solid #fca5a5;
+        padding: 12px;
+        border-radius: 6px;
+        margin-bottom: 20px;
+        font-size: 0.9rem;
+        text-align: center;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-group label {
+        display: block;
+        font-weight: 500;
+        color: #334155;
+        margin-bottom: 8px;
+      }
+
+      .form-group .required {
+        color: #dc2626;
+      }
+
+      .form-group input[type="text"],
+      .form-group input[type="email"],
+      .form-group input[type="password"] {
+        width: 100%;
+        padding: 14px;
+        border: 1px solid #cbd5e0;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: border-color 0.3s, box-shadow 0.3s;
+      }
+
+      .form-group input:focus {
+        outline: none;
+        border-color: #1a2a3a;
+        box-shadow: 0 0 0 3px rgba(26, 42, 58, 0.1);
+      }
+
+      .form-help {
+        font-size: 0.85rem;
+        color: #6b7280;
+        margin-top: 4px;
+      }
+
+      .btn-primary {
+        width: 100%;
+        background-color: #1a2a3a;
+        color: #fff;
+        padding: 14px;
+        border: none;
+        border-radius: 8px;
+        font-size: 1.05rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.3s;
+      }
+
+      .btn-primary:hover:not(:disabled) {
+        background-color: #2d4263;
+      }
+
+      .btn-primary:disabled {
+        background-color: #9ca3af;
+        cursor: not-allowed;
+      }
+
+      .text-center {
+        text-align: center;
+      }
+
+      .signin-link {
+        color: #1a2a3a;
+        text-decoration: none;
+        font-weight: 500;
+      }
+
+      .signin-link:hover {
+        text-decoration: underline;
+      }
+
+      .kakao-link {
+        color: #334155;
+        text-decoration: none;
+        font-weight: 500;
+      }
+
+      .kakao-link i {
+        color: #ffeb00;
+        background-color: #3c1e1e;
+        padding: 3px 4px;
+        border-radius: 3px;
+        margin-right: 5px;
+      }
+
+      /* 푸터 스타일 */
+      footer {
+        background-color: #1a2a3a;
+        color: #fff;
+        padding: 40px 0 20px;
+        margin-top: 60px;
+      }
+
+      footer .grid-3 {
+        display: grid;
+        gap: 30px;
+        margin-bottom: 30px;
+      }
+
+      footer h3 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin-bottom: 15px;
+      }
+
+      footer ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      footer li {
+        margin-bottom: 10px;
+      }
+
+      footer a {
+        color: #cbd5e0;
+        text-decoration: none;
+      }
+
+      footer .footer-bottom {
+        border-top: 1px solid #2d3748;
+        padding-top: 20px;
+        text-align: center;
+        color: #a0aec0;
+        font-size: 0.875rem;
+      }
+
+      /* 반응형 */
+      @media (min-width: 768px) {
+        .nav-desktop {
+          display: flex !important;
+          gap: 8px;
+        }
+        .mobile-menu-btn {
+          display: none !important;
+        }
+        footer .grid-3 {
+          grid-template-columns: repeat(3, 1fr) !important;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .nav-desktop {
+          gap: 12px;
+        }
+        .nav-desktop a {
+          padding: 8px 16px;
+          font-size: 1rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- 헤더 -->
+    <header>
+      <div class="container">
+        <div class="header-inner">
+          <div class="header-left">
+            <a href="/" class="logo">
+              <img
+                src="https://i.ibb.co/FqJhVh0T/image.png"
+                alt="CAS 명품감정시스템"
+                style="height: 40px" />
+            </a>
+
+            <nav class="nav-desktop">
+              <a href="/" class="btn-modern">홈</a>
+              <a href="/request" class="btn-modern">감정신청</a>
+              <a href="/result" class="btn-modern">감정번호조회</a>
+              <a href="/mypage" class="btn-modern">마이페이지</a>
+              <a href="/repair" class="btn-modern">까사복원시스템</a>
+              <a href="/authenticity" class="btn-modern">정가품구별법</a>
+              <a href="/signin" class="btn-modern">로그인</a>
+              <a href="/signup" class="btn-modern">회원가입</a>
+            </nav>
+          </div>
+
+          <button
+            class="mobile-menu-btn"
+            id="menu-icon"
+            onclick="toggleMobileMenu()">
+            ☰
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-menu" id="mobile-menu" style="display: none">
+      <a href="/">홈</a>
+      <a href="/request">감정신청</a>
+      <a href="/result">감정번호조회</a>
+      <a href="/mypage">마이페이지</a>
+      <a href="/repair">까사복원시스템</a>
+      <a href="/authenticity">정가품구별법</a>
+      <a href="/signin">로그인</a>
+      <a href="/signup">회원가입</a>
+    </div>
+
+    <!-- 메인 콘텐츠: 회원가입 폼 -->
+    <main>
+      <div class="signup-container">
+        <h2>회원가입</h2>
+
+        <div
+          id="success-message"
+          class="success-message"
+          style="display: none"></div>
+
+        <div
+          id="error-message"
+          class="error-message"
+          style="display: none"></div>
+
+        <form id="signup-form">
+          <div class="form-group">
+            <label for="id">아이디 <span class="required">*</span></label>
+            <input
+              type="text"
+              id="id"
+              name="id"
+              autocomplete="username"
+              required />
+            <div class="form-help">
+              영문, 숫자만 사용하여 3-20자로 입력해주세요
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="password"
+              >비밀번호 <span class="required">*</span></label
+            >
+            <input
+              type="password"
+              id="password"
+              name="password"
+              autocomplete="new-password"
+              required />
+            <div class="form-help">최소 4자 이상 입력해주세요</div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">이메일 <span class="required">*</span></label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              autocomplete="email"
+              required />
+          </div>
+
+          <div class="form-group">
+            <label for="company_name">회사명</label>
+            <input
+              type="text"
+              id="company_name"
+              name="company_name"
+              autocomplete="organization" />
+            <div class="form-help">선택사항입니다</div>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">전화번호</label>
+            <input
+              type="text"
+              id="phone"
+              name="phone"
+              autocomplete="tel"
+              placeholder="010-1234-5678" />
+            <div class="form-help">선택사항입니다</div>
+          </div>
+
+          <button type="submit" class="btn-primary" id="signup-btn">
+            회원가입
+          </button>
+        </form>
+
+        <p class="text-center" style="margin-top: 25px; font-size: 0.9rem">
+          이미 계정이 있으신가요?
+          <a href="/signin" class="signin-link">로그인</a>
+        </p>
+
+        <p class="text-center" style="margin-top: 15px; font-size: 0.9rem">
+          계정 관련 문의:
+          <a
+            href="https://pf.kakao.com/_xcCxoqn/chat"
+            target="_blank"
+            class="kakao-link">
+            <i class="fas fa-comments"></i> 카카오톡 채널 상담
+          </a>
+        </p>
+      </div>
+    </main>
+
+    <!-- 푸터 -->
+    <footer>
+      <div class="container">
+        <div class="grid-3">
+          <div>
+            <h3>
+              <span style="font-size: 0.9rem; vertical-align: top">ⓒ</span> CAS
+              명품감정시스템
+            </h3>
+            <p style="color: #cbd5e0; margin-bottom: 20px">
+              최고의 전문가들이 함께하는<br />국내 최고 명품 감정 서비스
+            </p>
+          </div>
+          <div>
+            <h3>서비스</h3>
+            <ul>
+              <li><a href="/request">감정 신청</a></li>
+              <li><a href="/result">감정서 조회</a></li>
+              <li><a href="/repair">까사복원시스템</a></li>
+              <li><a href="/authenticity">정가품구별법</a></li>
+              <li><a href="/mypage">마이페이지</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>정보</h3>
+            <ul>
+              <li><a href="#">회사 소개</a></li>
+              <li><a href="#">이용약관</a></li>
+              <li><a href="#">개인정보처리방침</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2025 CAS 명품감정시스템. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      function toggleMobileMenu() {
+        const mobileMenu = document.getElementById("mobile-menu");
+        const menuIcon = document.getElementById("menu-icon");
+        if (mobileMenu.style.display === "block") {
+          mobileMenu.style.display = "none";
+          if (menuIcon) menuIcon.textContent = "☰";
+        } else {
+          mobileMenu.style.display = "block";
+          if (menuIcon) menuIcon.textContent = "✕";
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        const mobileMenuButton = document.querySelector(".mobile-menu-btn");
+        const navDesktop = document.querySelector(".nav-desktop");
+
+        function handleResponsiveLayout() {
+          if (window.innerWidth >= 768) {
+            if (navDesktop) navDesktop.style.display = "flex";
+            if (mobileMenuButton) mobileMenuButton.style.display = "none";
+            const mobileMenu = document.getElementById("mobile-menu");
+            if (mobileMenu) mobileMenu.style.display = "none";
+          } else {
+            if (navDesktop) navDesktop.style.display = "none";
+            if (mobileMenuButton) mobileMenuButton.style.display = "block";
+          }
+        }
+        handleResponsiveLayout();
+        window.addEventListener("resize", handleResponsiveLayout);
+
+        const signupForm = document.getElementById("signup-form");
+        const errorMessageDiv = document.getElementById("error-message");
+        const successMessageDiv = document.getElementById("success-message");
+
+        if (signupForm) {
+          signupForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const id = document.getElementById("id").value.trim();
+            const password = document.getElementById("password").value;
+            const email = document.getElementById("email").value.trim();
+            const company_name = document
+              .getElementById("company_name")
+              .value.trim();
+            const phone = document.getElementById("phone").value.trim();
+
+            // 메시지 초기화
+            errorMessageDiv.textContent = "";
+            errorMessageDiv.style.display = "none";
+            successMessageDiv.textContent = "";
+            successMessageDiv.style.display = "none";
+
+            // 기본 검증
+            if (!id || !password || !email) {
+              errorMessageDiv.textContent = "필수 항목을 모두 입력해주세요.";
+              errorMessageDiv.style.display = "block";
+              return;
+            }
+
+            const submitButton = signupForm.querySelector(
+              'button[type="submit"]'
+            );
+            submitButton.disabled = true;
+            submitButton.textContent = "가입 중...";
+
+            try {
+              const response = await fetch("/api/auth/register", {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                  id,
+                  password,
+                  email,
+                  company_name: company_name || null,
+                  phone: phone || null,
+                }),
+                credentials: "include",
+              });
+
+              const data = await response.json();
+
+              if (response.ok && data.success) {
+                successMessageDiv.textContent = data.message;
+                successMessageDiv.style.display = "block";
+                signupForm.reset();
+
+                // 3초 후 로그인 페이지로 이동
+                setTimeout(() => {
+                  window.location.href = "/signin";
+                }, 3000);
+              } else {
+                errorMessageDiv.textContent =
+                  data.message || "회원가입에 실패했습니다.";
+                errorMessageDiv.style.display = "block";
+              }
+            } catch (error) {
+              console.error("회원가입 요청 중 오류 발생:", error);
+              errorMessageDiv.textContent =
+                "회원가입 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.";
+              errorMessageDiv.style.display = "block";
+            } finally {
+              submitButton.disabled = false;
+              submitButton.textContent = "회원가입";
+            }
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

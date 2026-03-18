@@ -1,0 +1,440 @@
+<!-- pages/appr/payment-processing.html -->
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>결제 처리 중 - CAS 명품감정시스템</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR&display=swap"
+      rel="stylesheet" />
+    <style>
+      body {
+        font-family: "Noto Sans KR", sans-serif;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background-color: #f0f2f5;
+        margin: 0;
+        text-align: center;
+      }
+      .message-box {
+        background-color: #fff;
+        padding: 40px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        max-width: 500px;
+        width: 90%;
+      }
+      .message-box h1 {
+        margin-top: 0;
+        color: #333;
+        font-size: 1.8rem;
+      }
+      .message-box p {
+        color: #555;
+        font-size: 1.1em;
+        line-height: 1.6;
+      }
+      .loader {
+        border: 5px solid #f3f3f3;
+        border-top: 5px solid #1a2a3a;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        animation: spin 1s linear infinite;
+        margin: 20px auto;
+      }
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .btn-modern {
+        padding: 14px 28px;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        text-decoration: none;
+      }
+
+      .btn-modern:before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 0;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.1);
+        transition: all 0.3s ease;
+        z-index: -1;
+      }
+
+      .btn-modern:hover:before {
+        width: 100%;
+      }
+
+      .btn-action {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 12px 24px;
+        background-color: #1a2a3a;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        font-weight: 500;
+        border: none;
+        cursor: pointer;
+        transition: background-color 0.3s;
+      }
+      .btn-action:hover {
+        background-color: #2d4263;
+      }
+      .receipt-info {
+        margin-top: 20px;
+        text-align: left;
+        padding: 15px;
+        background-color: #f8fafc;
+        border-radius: 6px;
+      }
+      .receipt-info dl {
+        margin: 0;
+        display: grid;
+        grid-template-columns: 100px 1fr;
+        gap: 10px;
+      }
+      .receipt-info dt {
+        color: #64748b;
+        font-weight: 500;
+      }
+      .receipt-info dd {
+        margin: 0;
+        color: #1a2a3a;
+        font-weight: 500;
+      }
+      .icon-success {
+        color: #059669;
+        font-size: 3rem;
+        margin-bottom: 10px;
+      }
+      .icon-error {
+        color: #dc2626;
+        font-size: 3rem;
+        margin-bottom: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="message-box">
+      <div id="processing-indicator">
+        <h1>결제 정보 확인 중...</h1>
+        <div class="loader"></div>
+        <p>잠시만 기다려 주십시오.</p>
+        <p style="font-size: 0.9rem; color: #6b7280">
+          결제 정보를 확인하고 있습니다. 창을 닫지 마세요.
+        </p>
+      </div>
+      <div id="result-indicator" style="display: none">
+        <div id="icon-container"></div>
+        <h1 id="result-title"></h1>
+        <p id="result-text"></p>
+        <div id="receipt-container" style="display: none" class="receipt-info">
+          <dl>
+            <dt>주문번호</dt>
+            <dd id="receipt-order-id">-</dd>
+            <dt>결제금액</dt>
+            <dd id="receipt-amount">-</dd>
+            <dt>결제방법</dt>
+            <dd id="receipt-method">-</dd>
+            <dt>결제일시</dt>
+            <dd id="receipt-date">-</dd>
+          </dl>
+        </div>
+        <a href="/mypage" id="btn-next-action" class="btn-action"
+          >마이페이지로 이동</a
+        >
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", async () => {
+        const processingIndicator = document.getElementById(
+          "processing-indicator"
+        );
+        const resultIndicator = document.getElementById("result-indicator");
+        const resultTitle = document.getElementById("result-title");
+        const resultText = document.getElementById("result-text");
+        const nextActionButton = document.getElementById("btn-next-action");
+        const receiptContainer = document.getElementById("receipt-container");
+        const iconContainer = document.getElementById("icon-container");
+
+        // 결제 정보 표시 요소
+        const receiptOrderId = document.getElementById("receipt-order-id");
+        const receiptAmount = document.getElementById("receipt-amount");
+        const receiptMethod = document.getElementById("receipt-method");
+        const receiptDate = document.getElementById("receipt-date");
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const orderId = urlParams.get("orderId");
+        const authResultCode = urlParams.get("authResultCode");
+        const authResultMsg = urlParams.get("authResultMsg");
+        const tid = urlParams.get("tid");
+        const authToken = urlParams.get("authToken");
+        const signature = urlParams.get("signature");
+
+        function displayFinalResult(
+          isSuccess,
+          title,
+          text,
+          receiptData = null,
+          nextPageText = "마이페이지로 이동",
+          nextPageUrl = "/mypage"
+        ) {
+          processingIndicator.style.display = "none";
+
+          // 아이콘 표시
+          iconContainer.innerHTML = isSuccess
+            ? '<div class="icon-success">✓</div>'
+            : '<div class="icon-error">✗</div>';
+
+          resultTitle.textContent = title;
+          resultText.textContent = text;
+
+          // 영수증 정보 표시 (성공 시에만)
+          if (isSuccess && receiptData) {
+            receiptOrderId.textContent = receiptData.orderId || "-";
+            receiptAmount.textContent = receiptData.amount
+              ? `${Number(receiptData.amount).toLocaleString()}원`
+              : "-";
+            receiptMethod.textContent = receiptData.method || "카드";
+
+            const paidDate = receiptData.paidAt
+              ? new Date(receiptData.paidAt).toLocaleString("ko-KR")
+              : new Date().toLocaleString("ko-KR");
+            receiptDate.textContent = paidDate;
+
+            receiptContainer.style.display = "block";
+          }
+
+          nextActionButton.textContent = nextPageText;
+          nextActionButton.href = nextPageUrl;
+          resultIndicator.style.display = "block";
+        }
+
+        if (!orderId) {
+          displayFinalResult(
+            false,
+            "오류",
+            "잘못된 접근입니다. 주문 정보를 확인할 수 없습니다.",
+            null,
+            "홈으로 가기",
+            "/"
+          );
+          return;
+        }
+
+        // 결제 인증 성공 (NICE Pay에서 리다이렉트됨)
+        if (authResultCode === "0000" && tid && authToken) {
+          try {
+            // 승인 요청 API 호출
+            const approvalResponse = await fetch("/api/appr/payments/approve", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                tid: tid,
+                orderId: orderId,
+                authToken: authToken,
+                signature: signature,
+              }),
+            });
+
+            const approvalResult = await approvalResponse.json();
+
+            if (approvalResult.success) {
+              // 결제 승인 성공
+              displayFinalResult(
+                true,
+                "결제 완료",
+                "결제가 성공적으로 완료되었습니다.",
+                {
+                  orderId: approvalResult.payment?.order_id || orderId,
+                  amount: approvalResult.payment?.amount || "",
+                  method: "카드",
+                  paidAt: approvalResult.payment?.paid_at,
+                }
+              );
+            } else {
+              // 승인 API 요청 실패
+              displayFinalResult(
+                false,
+                "결제 실패",
+                approvalResult.message ||
+                  "결제 승인 처리 중 오류가 발생했습니다."
+              );
+            }
+          } catch (error) {
+            console.error("결제 승인 처리 중 오류:", error);
+            displayFinalResult(
+              false,
+              "결제 처리 오류",
+              "결제 승인 중 네트워크 오류가 발생했습니다."
+            );
+          }
+        }
+        // 결제 인증 실패
+        else if (authResultCode && authResultCode !== "0000") {
+          displayFinalResult(
+            false,
+            "결제 인증 실패",
+            authResultMsg || "결제 인증 과정에서 오류가 발생했습니다."
+          );
+        }
+        // 결과 파라미터 없는 경우 - 결제 정보 조회
+        else {
+          try {
+            // 결제 정보 조회 API 호출
+            const paymentInfoResponse = await fetch(
+              `/api/appr/payments/${orderId}`
+            );
+
+            if (!paymentInfoResponse.ok) {
+              throw new Error(
+                `결제 정보 조회 실패 (상태: ${paymentInfoResponse.status})`
+              );
+            }
+
+            const paymentInfo = await paymentInfoResponse.json();
+
+            if (paymentInfo.success && paymentInfo.payment) {
+              const payment = paymentInfo.payment;
+
+              // 결제 상태에 따른 처리
+              if (payment.status === "completed") {
+                displayFinalResult(
+                  true,
+                  "결제 완료",
+                  "결제가 이미 완료되었습니다.",
+                  {
+                    orderId: payment.order_id,
+                    amount: payment.amount,
+                    method: payment.payment_method || "카드",
+                    paidAt: payment.paid_at,
+                  }
+                );
+              } else if (payment.status === "failed") {
+                displayFinalResult(
+                  false,
+                  "결제 실패",
+                  "결제 처리 중 오류가 발생했습니다."
+                );
+              } else {
+                // 진행 중인 상태
+                displayFinalResult(
+                  false,
+                  "결제 진행 중",
+                  "결제가 아직 완료되지 않았습니다. 다시 시도해주세요."
+                );
+              }
+            } else {
+              throw new Error(
+                paymentInfo.message || "결제 정보를 찾을 수 없습니다."
+              );
+            }
+          } catch (error) {
+            console.error("결제 정보 조회 오류:", error);
+            displayFinalResult(
+              false,
+              "결제 정보 조회 실패",
+              `결제 정보를 확인할 수 없습니다: ${error.message}`
+            );
+          }
+        }
+      });
+
+      // 로그인 상태에 따라 로그인/로그아웃 버튼을 변경하는 함수
+      function updateAuthButton() {
+        // 서버에 로그인 상태 확인 API 호출
+        fetch("/api/auth/user", {
+          method: "GET",
+          credentials: "include", // 쿠키를 포함하여 요청 전송
+        })
+          .then((response) => response.json())
+          .then((data) => {
+            // 로그인 버튼 요소들 가져오기 (데스크톱 및 모바일)
+            const desktopAuthButton = document.querySelector(
+              '.nav-desktop a[href="/signin"]'
+            );
+            const mobileAuthButton = document.querySelector(
+              '#mobile-menu a[href="/signin"]'
+            );
+            const desktopSignupButton = document.querySelector(
+              '.nav-desktop a[href="/signup"]'
+            );
+            const mobileSignupButton = document.querySelector(
+              '#mobile-menu a[href="/signup"]'
+            );
+
+            if (data.user && data.user.id) {
+              // 사용자가 로그인된 경우, 로그인 버튼을 로그아웃 버튼으로 변경 후 회원가입 버튼 숨김
+              if (desktopAuthButton) {
+                desktopAuthButton.textContent = "로그아웃";
+                desktopAuthButton.setAttribute("href", "#");
+                desktopAuthButton.addEventListener("click", handleLogout);
+              }
+
+              if (mobileAuthButton) {
+                mobileAuthButton.textContent = "로그아웃";
+                mobileAuthButton.setAttribute("href", "#");
+                mobileAuthButton.addEventListener("click", handleLogout);
+              }
+
+              if (desktopSignupButton) {
+                desktopSignupButton.style.display = "none"; // 데스크톱 회원가입 버튼 숨김
+              }
+
+              if (mobileSignupButton) {
+                mobileSignupButton.style.display = "none"; // 모바일 회원가입 버튼 숨김
+              }
+            }
+          })
+          .catch((error) => {
+            console.error("로그인 상태 확인 중 오류 발생:", error);
+          });
+      }
+
+      // 로그아웃 처리 함수
+      function handleLogout(event) {
+        event.preventDefault();
+
+        fetch("/api/auth/logout", {
+          method: "POST",
+          credentials: "include", // 쿠키를 포함하여 요청 전송
+        })
+          .then((response) => {
+            if (response.ok) {
+              // 로그아웃 성공 시 페이지 새로고침
+              window.location.reload();
+            } else {
+              console.error("로그아웃 실패");
+            }
+          })
+          .catch((error) => {
+            console.error("로그아웃 처리 중 오류 발생:", error);
+          });
+      }
+
+      // DOMContentLoaded 이벤트 리스너 추가
+      document.addEventListener("DOMContentLoaded", function () {
+        updateAuthButton();
+      });
+    </script>
+  </body>
+</html>

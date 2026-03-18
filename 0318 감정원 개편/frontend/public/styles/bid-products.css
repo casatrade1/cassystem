@@ -1,0 +1,856 @@
+/* bid-products.css - 리팩토링된 버전 */
+
+/* 검색 및 필터 툴바 */
+.search-toolbar {
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+
+/* 검색 폼 */
+.search-form {
+  margin-bottom: 20px;
+}
+
+.search-input-wrapper {
+  position: relative;
+  max-width: 600px;
+  width: 100%;
+}
+
+.search-input {
+  width: 100%;
+  padding: 12px 45px 12px 20px;
+  border: 2px solid var(--border-color);
+  border-radius: 25px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(255, 87, 34, 0.1);
+}
+
+.search-input::placeholder {
+  color: #999;
+}
+
+.clear-icon-button {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #999;
+  cursor: pointer;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+  width: 28px;
+  height: 28px;
+}
+
+.clear-icon-button:hover {
+  background-color: #f0f0f0;
+  color: #666;
+}
+
+.clear-icon-button i {
+  font-size: 14px;
+}
+
+.filter-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 15px;
+}
+
+.filter-section {
+  display: flex;
+  flex-direction: column;
+  min-width: 120px;
+}
+
+.filter-section h4 {
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.inline-filter .radio-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.radio-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.radio-item input[type="radio"] {
+  margin: 0;
+}
+
+.radio-item label {
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.filter-section select {
+  padding: 8px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 14px;
+  min-width: 150px;
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.primary-button,
+.secondary-button {
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.primary-button {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+}
+
+.primary-button:hover {
+  background-color: var(--primary-hover);
+}
+
+.secondary-button {
+  background-color: white;
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+.secondary-button:hover {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}
+
+/* 뷰 컨트롤 */
+.view-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  background-color: white;
+  padding: 15px 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.sort-options {
+  display: flex;
+  gap: 8px;
+}
+
+.sort-btn {
+  background: white;
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sort-btn:hover {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}
+
+.sort-btn.active {
+  background-color: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
+}
+
+.sort-btn i {
+  font-size: 12px;
+  transition: transform 0.2s ease;
+}
+
+.sort-btn.asc i {
+  transform: rotate(180deg);
+}
+
+.mobile-filter-toggle {
+  display: none;
+  background-color: var(--primary-color);
+  color: white;
+  padding: 8px 16px;
+  font-size: 14px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 컨텐츠 래퍼 */
+.content-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* 결과 헤더 */
+.results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.results-count {
+  font-size: 14px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* 상품 리스트 */
+.bid-results-list {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.no-results {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-secondary);
+  font-size: 16px;
+}
+
+/* 입찰 결과 아이템 */
+.bid-result-item {
+  display: grid;
+  grid-template-columns: 100px 1fr 250px 180px;
+  grid-template-areas: "image info bid-section status";
+  gap: 16px;
+  padding: 14px;
+  border-bottom: 1px solid #f0f0f0;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  position: relative;
+  align-items: start;
+  min-height: 90px;
+}
+
+.bid-result-item:hover {
+  background-color: #f8f9fa;
+}
+
+.bid-result-item:last-child {
+  border-bottom: none;
+}
+
+/* 이미지 영역 */
+.item-image {
+  grid-area: image;
+  position: relative;
+  width: 100px;
+  height: 100px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.item-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.item-rank {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background-color: var(--primary-color);
+  color: white;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* 정보 영역 */
+.item-info {
+  grid-area: info;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding-right: 16px;
+}
+
+.item-brand {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.item-title {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--text-primary);
+  overflow: hidden;
+  display: -webkit-box;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.item-category {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* 액션 영역 (상태 + 입찰) */
+.bid-result-item .result-status,
+.bid-result-item .bid-action,
+.bid-result-item .bid-info {
+  grid-area: bid-section;
+}
+
+.bid-result-item .result-status {
+  grid-area: status;
+}
+
+.bid-type {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.live-type {
+  background-color: var(--blue-dark);
+  color: white;
+}
+
+.direct-type {
+  background-color: var(--green-dark);
+  color: white;
+}
+
+.instant-type {
+  background-color: var(--orange, #e67e22);
+  color: white;
+}
+
+.status-badge {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+  min-width: 70px;
+}
+
+/* 상태별 스타일 */
+.status-active {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+}
+
+.status-first {
+  background-color: #e3f2fd;
+  color: #1976d2;
+}
+
+.status-second {
+  background-color: #e0f7fa;
+  color: #00796b;
+}
+
+.status-final {
+  background-color: #f3e5f5;
+  color: #7b1fa2;
+}
+
+.status-completed {
+  background-color: #e8f5e9;
+  color: #388e3c;
+}
+
+.status-shipped {
+  background-color: #e3f2fd;
+  color: #1976d2;
+}
+
+.status-cancelled {
+  background-color: #ffebee;
+  color: #d32f2f;
+}
+
+/* 입찰 실패 (직접경매 마감 후 cancelled) */
+.status-failed {
+  background-color: #f5f5f5;
+  color: #616161;
+}
+
+.status-expired {
+  background-color: #f5f5f5;
+  color: #757575;
+}
+
+.result-date {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+/* 상태 헤더 */
+.result-status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  padding: 0;
+  border: none;
+  background: none;
+}
+
+/* 입찰 액션 영역 */
+.bid-action {
+  margin: 0;
+  padding: 6px;
+  background-color: #f8f9fa;
+  border-radius: 6px;
+  border: 1px solid #e9ecef;
+}
+
+.bid-action.expanded {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: none;
+  padding: 0;
+  border: none;
+}
+
+.bid-action-left {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bid-action .bid-input-container {
+  flex: none;
+}
+
+/* 입찰 정보 영역 */
+.bid-info {
+  padding: 6px;
+  background-color: #f8f9fa;
+  border-radius: 6px;
+  border: 1px solid #e9ecef;
+  margin: 0;
+}
+
+.price-stages {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+
+.price-label {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.price-value {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.price-korean {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+.winning-price {
+  background-color: #e8f5e9;
+  padding: 6px;
+  border-radius: 6px;
+  margin-top: 6px;
+}
+
+/* 타이머 스타일 */
+.bid-timer {
+  background-color: #e3f2fd;
+  color: var(--primary-color);
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.bid-timer.near-end {
+  background-color: #ffebee;
+  color: var(--error-color);
+  animation: pulse 2s infinite;
+}
+
+.bid-timer.expired {
+  background-color: #f5f5f5;
+  color: var(--text-secondary);
+}
+
+.bid-timer.completed {
+  background-color: #e8f5e9;
+  color: #388e3c;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* 모달 스타일 */
+.modal-price-info {
+  background-color: #f8f9fa;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+}
+
+.modal-price-info .price-status {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.modal-price-info .price-date,
+.modal-price-info .price-starting,
+.modal-price-info .price-type,
+.modal-price-info .price-current,
+.modal-price-info .price-first,
+.modal-price-info .price-second,
+.modal-price-info .price-final,
+.modal-price-info .price-winning,
+.modal-price-info .price-korean,
+.modal-price-info .price-winning-korean,
+.modal-price-info .price-updated {
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+/* 반응형 스타일 */
+@media (max-width: 768px) {
+  .search-toolbar {
+    padding: 15px;
+  }
+
+  .filter-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 15px;
+  }
+
+  .filter-section {
+    min-width: auto;
+  }
+
+  .filter-buttons {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .primary-button,
+  .secondary-button {
+    flex: 1;
+  }
+
+  .view-controls {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px 15px;
+  }
+
+  .sort-options {
+    order: 1;
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+
+  .mobile-filter-toggle {
+    display: flex;
+    order: 2;
+  }
+
+  .results-count {
+    order: 3;
+    margin-top: 8px;
+  }
+
+  .bid-result-item {
+    grid-template-columns: 80px 1fr;
+    grid-template-areas:
+      "image info"
+      "bid-section bid-section"
+      "status status";
+    gap: 12px;
+    padding: 12px;
+    min-height: auto;
+  }
+
+  .item-info {
+    padding-right: 0;
+  }
+
+  .result-status {
+    align-items: flex-start;
+    padding: 0;
+    border: none;
+    background: none;
+    flex-direction: row;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .item-image {
+    width: 80px;
+    height: 80px;
+  }
+
+  /* 모바일 필터 */
+  .filters-container {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 90%;
+    max-width: 350px;
+    height: 100vh;
+    background-color: white;
+    z-index: var(--z-dropdown);
+    transition: left 0.3s ease;
+    overflow-y: auto;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .filters-container.active {
+    left: 0;
+  }
+
+  .filter-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: var(--z-modal);
+    display: none;
+  }
+
+  .filter-backdrop-visible {
+    display: block;
+  }
+
+  .filter-close-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 32px;
+    height: 32px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: var(--text-primary);
+    cursor: pointer;
+    z-index: var(--z-mobile-menu);
+  }
+}
+
+@media (max-width: 576px) {
+  .bid-result-item {
+    grid-template-columns: 70px 1fr;
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .item-image {
+    width: 70px;
+    height: 70px;
+  }
+
+  .item-title {
+    font-size: 14px;
+  }
+
+  .item-brand {
+    font-size: 13px;
+  }
+
+  .sort-options {
+    gap: 6px;
+  }
+
+  .sort-btn {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  .bid-action.expanded {
+    gap: 6px;
+  }
+
+  .bid-info {
+    padding: 6px;
+  }
+}
+
+@media (max-width: 480px) {
+  .search-toolbar {
+    padding: 12px;
+  }
+
+  .view-controls {
+    padding: 10px 12px;
+  }
+
+  .bid-result-item {
+    padding: 12px;
+  }
+
+  .filter-section select {
+    min-width: 120px;
+    font-size: 13px;
+  }
+
+  .primary-button,
+  .secondary-button {
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+
+  /* 페이지네이션 크기 축소 */
+  .pagination {
+    gap: 4px;
+    margin-top: 15px;
+    padding: 10px 0;
+  }
+
+  .pagination button {
+    min-width: 28px;
+    min-height: 28px;
+    padding: 4px;
+    font-size: 12px;
+  }
+}
+
+/* Bid-products 페이지 전용 오버라이드 - bid-action 내부 요소 컴팩트화 */
+.bid-result-item .bid-input-container {
+  margin-top: 6px;
+}
+
+.bid-result-item .bid-action-left {
+  gap: 2px;
+}
+
+.bid-result-item .bid-input-label {
+  font-size: 11px;
+  margin-bottom: 3px;
+  padding: 2px 6px;
+}
+
+/* Bid 컴포넌트는 common.css에서 관리 */
+/* .bid-result-item 컴텍스트는 필요시 오버라이드 */
+
+.bid-result-item .price-details-container {
+  font-size: 10px;
+  margin-top: 2px;
+}
+
+.bid-result-item .real-time-price p,
+.bid-result-item .bid-price-info p,
+.bid-result-item .final-price p {
+  font-size: 13px;
+  margin-bottom: 2px;
+}
+
+.bid-result-item .real-time-price .price-details-container,
+.bid-result-item .bid-price-info .price-details-container,
+.bid-result-item .final-price .price-details-container {
+  font-size: 10px;
+  margin-top: 1px;
+}
+
+/* 모바일에서 추가 컴팩트화 */
+@media (max-width: 768px) {
+  .bid-result-item {
+    margin-bottom: 2px;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  }
+
+  .bid-result-item .bid-action-left {
+    gap: 1px;
+  }
+
+  /* Bid 컴포넌트 반응형은 common.css에서 관리 */
+
+  .bid-result-item .quick-bid-btn {
+    height: 26px;
+    font-size: 10px;
+    padding: 3px 6px;
+  }
+}

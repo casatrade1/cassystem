@@ -1,0 +1,489 @@
+/* public/styles/admin/recommend-filters.css */
+
+/* 브랜드 검색 컨테이너 */
+.brand-search-container {
+  margin-bottom: 15px;
+}
+
+/* 필터 섹션 재정의 - 부모 그리드 해제 */
+.card .filter-section {
+  display: block !important;
+  margin-top: 0 !important;
+  grid-template-columns: none !important;
+  gap: 0 !important;
+}
+
+/* 필터 그룹 재정의 */
+.card .filter-section .filter-group {
+  display: block !important;
+  margin-bottom: 20px !important;
+}
+
+/* 필터 그리드 - 깔끔한 그리드 레이아웃 */
+#dateFilterGrid,
+#brandFilterGrid,
+#categoryFilterGrid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)) !important;
+  gap: 12px !important;
+  padding: 15px !important;
+  border: 1px solid #e9ecef !important;
+  border-radius: 6px !important;
+  background-color: #f8f9fa !important;
+}
+
+/* 브랜드 필터 스크롤 */
+#brandFilterGrid {
+  max-height: 300px !important;
+  overflow-y: auto !important;
+}
+
+.brand-search {
+  width: 100%;
+  max-width: 300px;
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.brand-search:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+.filter-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: white;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  min-width: 0;
+  word-wrap: break-word;
+}
+
+.filter-item:hover {
+  background-color: #f1f3f4;
+  border-color: #007bff;
+}
+
+.filter-value {
+  font-size: 13px;
+  color: #333;
+  line-height: 1.3;
+  flex: 1;
+  min-width: 0;
+  word-break: break-word;
+}
+
+/* 토글 스위치 */
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 24px;
+  margin: 0;
+}
+
+.toggle-switch.small {
+  width: 40px;
+  height: 20px;
+}
+
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  border-radius: 24px;
+  transition: 0.3s;
+}
+
+.toggle-slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+input:checked + .toggle-slider {
+  background-color: #28a745;
+}
+
+input:checked + .toggle-slider:before {
+  transform: translateX(26px);
+}
+
+.toggle-switch.small .toggle-slider:before {
+  height: 14px;
+  width: 14px;
+  left: 3px;
+  bottom: 3px;
+}
+
+.toggle-switch.small input:checked + .toggle-slider:before {
+  transform: translateX(20px);
+}
+
+/* 체크박스 컨테이너 (추천 규칙 폼용) */
+.checkbox-container {
+  width: 100%;
+  max-width: 400px;
+}
+
+.checkbox-container.searchable {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 10px;
+  background-color: #f8f9fa;
+}
+
+.condition-search {
+  margin-bottom: 10px;
+  width: 100%;
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.checkbox-list {
+  max-height: 200px;
+  overflow-y: auto;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+  padding: 8px;
+  background: white;
+}
+
+/* 선택된 브랜드 요약 */
+.selected-summary {
+  margin-bottom: 8px;
+  padding: 8px;
+  background-color: #f8f9fa;
+  border-radius: 4px;
+  border: 1px solid #e9ecef;
+}
+
+.selected-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+
+.selected-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  background-color: #007bff;
+  color: white;
+  border-radius: 12px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.more-count {
+  font-size: 12px;
+  color: #6c757d;
+  font-style: italic;
+}
+
+.checkbox-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  cursor: pointer;
+  border-radius: 3px;
+  transition: background-color 0.15s ease;
+}
+
+.checkbox-option:hover {
+  background-color: #e9ecef;
+}
+
+.checkbox-option input[type="checkbox"] {
+  margin: 0;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.checkbox-option span {
+  font-size: 14px;
+  color: #333;
+  user-select: none;
+}
+
+/* 추천 규칙 카드 */
+.rule-card {
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  background: white;
+  margin-bottom: 20px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.rule-header {
+  background: #f8f9fa;
+  padding: 15px 20px;
+  border-bottom: 1px solid #e9ecef;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.rule-name {
+  font-weight: 600;
+  font-size: 16px;
+  color: #333;
+  flex: 1;
+}
+
+.rule-score {
+  font-weight: 500;
+  color: #6c757d;
+  background: #e9ecef;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+.rule-body {
+  padding: 20px;
+}
+
+.rule-body ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.rule-body li {
+  padding: 8px 0;
+  border-bottom: 1px solid #f8f9fa;
+  font-size: 14px;
+}
+
+.rule-body li:last-child {
+  border-bottom: none;
+}
+
+.rule-body strong {
+  color: #495057;
+  margin-right: 8px;
+}
+
+.rule-actions {
+  padding: 15px 20px;
+  background: #f8f9fa;
+  border-top: 1px solid #e9ecef;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* 규칙 폼 */
+.rule-form-card {
+  border: 2px solid #007bff;
+  border-radius: 8px;
+  background: white;
+  margin-bottom: 30px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0, 123, 255, 0.15);
+}
+
+.rule-form-card h3 {
+  background: #007bff;
+  color: white;
+  margin: 0;
+  padding: 15px 20px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.rule-form-card form {
+  padding: 20px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #333;
+  font-size: 14px;
+}
+
+/* 조건 행 */
+.condition-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 15px;
+  padding: 15px;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  background-color: #f8f9fa;
+}
+
+.condition-type-select {
+  min-width: 120px;
+  padding: 8px;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  background-color: white;
+  font-size: 14px;
+}
+
+.condition-input-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.condition-input-container input {
+  padding: 8px 10px;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.condition-input-container span {
+  color: #6c757d;
+  font-weight: 500;
+}
+
+.form-actions {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid #e9ecef;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* 로딩 및 상태 */
+.loading-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 40px 20px;
+  color: #6c757d;
+}
+
+.loading-spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid #007bff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.no-data-message {
+  text-align: center;
+  color: #6c757d;
+  font-style: italic;
+  padding: 40px 20px;
+  background: #f8f9fa;
+  border-radius: 6px;
+  border: 1px dashed #dee2e6;
+}
+
+/* 반응형 */
+@media (max-width: 768px) {
+  #dateFilterGrid,
+  #brandFilterGrid,
+  #categoryFilterGrid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)) !important;
+    gap: 10px !important;
+    padding: 12px !important;
+  }
+
+  #brandFilterGrid {
+    max-height: 250px !important;
+  }
+
+  .rule-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .condition-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .condition-input-container {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .checkbox-container {
+    max-width: 100%;
+  }
+
+  .brand-search {
+    max-width: 100%;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1200px) {
+  #dateFilterGrid,
+  #brandFilterGrid,
+  #categoryFilterGrid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)) !important;
+  }
+}
+
+@media (min-width: 1201px) {
+  #dateFilterGrid,
+  #brandFilterGrid,
+  #categoryFilterGrid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)) !important;
+  }
+}

@@ -1,0 +1,218 @@
+/* signin.css */
+
+/* Sign In Container */
+.container {
+  max-width: 400px;
+  margin: 40px auto;
+  padding: var(--spacing-lg);
+  background-color: var(--background-light);
+  border-radius: var(--border-radius-lg);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Preview-Login */
+
+.preview-login {
+  text-align: right;
+  margin-bottom: var(--spacing-md);
+}
+
+.preview-button {
+  background: none;
+  border: none;
+  color: var(--primary-color);
+  cursor: pointer;
+  font-size: var(--font-size-sm);
+  padding: var(--spacing-xs) var(--spacing-sm);
+}
+
+.preview-button:hover {
+  color: var(--primary-hover);
+}
+
+.preview-button i {
+  margin-right: var(--spacing-xs);
+}
+
+/* Form Header */
+h2 {
+  text-align: center;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-xl);
+  font-size: var(--font-size-xl);
+}
+
+/* Form Groups */
+.form-group {
+  margin-bottom: var(--spacing-lg);
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: var(--spacing-xs);
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.form-group input {
+  width: 100%;
+  padding: var(--spacing-md);
+  border: 2px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-md);
+  transition: border-color var(--transition-fast);
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.1);
+}
+
+/* Sign In Button */
+.btn {
+  width: 100%;
+  padding: var(--spacing-md);
+  border: none;
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* Sign Up Section */
+.signup-section {
+  margin-top: var(--spacing-lg);
+}
+
+.btn-signup {
+  display: block;
+  text-decoration: none;
+  text-align: center;
+  background-color: white;
+  color: var(--primary-color);
+  border: 2px solid var(--primary-color);
+}
+
+.btn-signup:hover {
+  background-color: var(--primary-color);
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn-signup:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.btn-signup i {
+  margin-right: var(--spacing-xs);
+}
+
+/* Error Message */
+.error-message {
+  color: var(--error-color);
+  text-align: center;
+  padding: var(--spacing-sm);
+  margin-bottom: var(--spacing-sm);
+  font-size: var(--font-size-sm);
+  min-height: 20px;
+}
+
+/* Contact Info */
+.text-center {
+  text-align: center;
+  margin-top: var(--spacing-xl);
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.text-center a {
+  color: var(--primary-color);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color var(--transition-fast);
+}
+
+.text-center a:hover {
+  color: var(--primary-hover);
+  text-decoration: underline;
+}
+
+.kakao-link {
+  color: #fee500; /* 카카오톡 브랜드 컬러 */
+  text-decoration: none;
+  font-weight: 500;
+  transition: opacity var(--transition-fast);
+}
+
+.kakao-link:hover {
+  opacity: 0.8;
+  text-decoration: none;
+}
+
+.kakao-link i {
+  margin-right: var(--spacing-xs);
+}
+
+/* Autofill Style Override */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0px 1000px white inset;
+  -webkit-text-fill-color: var(--text-primary);
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+  .container {
+    margin: 20px;
+    padding: var(--spacing-md);
+  }
+
+  h2 {
+    font-size: calc(var(--font-size-lg) * 0.9);
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .form-group {
+    margin-bottom: var(--spacing-md);
+  }
+
+  .form-group label {
+    font-size: calc(var(--font-size-sm) * 0.9);
+  }
+
+  .form-group input,
+  .btn {
+    padding: var(--spacing-sm);
+    font-size: calc(var(--font-size-md) * 0.9);
+  }
+
+  .text-center {
+    font-size: calc(var(--font-size-sm) * 0.9);
+  }
+
+  .preview-button {
+    font-size: calc(var(--font-size-sm) * 0.9);
+  }
+}

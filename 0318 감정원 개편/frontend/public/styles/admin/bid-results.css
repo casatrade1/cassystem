@@ -1,0 +1,942 @@
+/* public/styles/admin/bid-results-admin.css */
+
+/* ========================================
+   관리자 입찰 결과 페이지 전용 스타일
+======================================== */
+
+.results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding: 12px 0;
+}
+
+.results-count {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+}
+
+.data-table .text-right {
+  text-align: right;
+}
+
+.data-table .text-danger {
+  color: #dc3545;
+  font-weight: 600;
+}
+
+.data-table .text-muted {
+  color: #6c757d;
+}
+
+/* 상세 모달 */
+.modal-lg {
+  max-width: 900px;
+}
+
+.detail-section {
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.detail-section:last-child {
+  border-bottom: none;
+}
+
+.detail-section h4 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #333;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-size: 14px;
+}
+
+.detail-row .label {
+  color: #666;
+}
+
+.detail-row .value {
+  font-weight: 600;
+  color: #333;
+}
+
+.detail-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+
+.detail-table th,
+.detail-table td {
+  padding: 10px;
+  border: 1px solid #dee2e6;
+  font-size: 13px;
+}
+
+.detail-table th {
+  background: #f8f9fa;
+  font-weight: 600;
+  text-align: left;
+}
+
+/* 정산 승인 모달 */
+.settlement-info {
+  margin-bottom: 20px;
+}
+
+.settlement-info .info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.settlement-info .info-row.highlight {
+  padding: 16px;
+  background: #e7f3ff;
+  border-radius: 6px;
+  border: 2px solid #2c5aa0;
+  margin-top: 12px;
+  border-bottom: none;
+}
+
+.settlement-info .label {
+  font-size: 14px;
+  color: #666;
+}
+
+.settlement-info .value {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+}
+
+.settlement-info .value.primary {
+  font-size: 20px;
+  color: #2c5aa0;
+}
+
+/* 버튼 */
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+.btn-info {
+  background: #17a2b8;
+  color: white;
+}
+
+.btn-info:hover {
+  background: #138496;
+}
+
+.btn-success {
+  background: #28a745;
+  color: white;
+}
+
+.btn-success:hover {
+  background: #218838;
+}
+
+/* ========================================
+   아코디언 스타일 상세 보기
+======================================== */
+.main-row {
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.main-row:hover {
+  background-color: #f8f9fa;
+}
+
+.detail-row {
+  background-color: #f8f9fa;
+}
+
+.detail-container {
+  padding: 20px;
+  background: white;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+  margin: 10px;
+}
+
+.detail-content {
+  max-width: 100%;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.detail-item .label {
+  font-size: 13px;
+  color: #666;
+  font-weight: 500;
+}
+
+.detail-item .value {
+  font-size: 15px;
+  color: #333;
+  font-weight: 600;
+}
+
+.settlement-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.settlement-detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  background: #f8f9fa;
+  border-radius: 6px;
+}
+
+.settlement-detail-item.highlight {
+  background: #e7f3ff;
+  border: 2px solid #2c5aa0;
+}
+
+.settlement-detail-item .label {
+  font-size: 13px;
+  color: #666;
+  font-weight: 500;
+}
+
+.settlement-detail-item .value {
+  font-size: 16px;
+  color: #333;
+  font-weight: 600;
+}
+
+.approval-section {
+  margin-top: 24px;
+  padding: 20px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.btn-approve-settlement {
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.approval-note {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #666;
+}
+
+.toggle-detail-btn {
+  white-space: nowrap;
+}
+
+.loading-msg {
+  text-align: center;
+  padding: 20px;
+  color: #666;
+}
+
+.error-msg {
+  text-align: center;
+  padding: 20px;
+  color: #dc3545;
+}
+/* ========================================
+   관리자 페이지 전용 추가 스타일
+======================================== */
+
+/* 검색 툴바 확장 */
+.search-toolbar .view-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  padding: 16px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.search-toolbar .status-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.search-toolbar .status-filter label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #495057;
+  white-space: nowrap;
+}
+
+.search-toolbar .status-filter select {
+  padding: 6px 12px;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  font-size: 13px;
+  min-width: 140px;
+}
+
+.search-toolbar .user-search {
+  position: relative;
+  flex: 1;
+  min-width: 200px;
+  max-width: 300px;
+}
+
+.search-toolbar .user-search .search-input {
+  width: 100%;
+  padding: 6px 32px 6px 12px;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.search-toolbar .user-search .clear-search {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #6c757d;
+  cursor: pointer;
+  padding: 4px;
+  font-size: 14px;
+}
+
+.search-toolbar .user-search .clear-search:hover {
+  color: #dc3545;
+}
+
+.search-toolbar .filter-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* 관리자 메인 콘텐츠 조정 */
+.admin-main-content {
+  padding: 24px;
+}
+
+.admin-main-content .main-header {
+  margin-bottom: 24px;
+}
+
+/* 정산 승인 모달 스타일 개선 */
+#settlementApprovalModal .payment-info {
+  background: #f8f9fa;
+  border-radius: 10px;
+  padding: 16px 20px;
+  border: 1px solid #e9ecef;
+  margin-bottom: 20px;
+}
+
+#settlementApprovalModal .payment-info .info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #dee2e6;
+}
+
+#settlementApprovalModal .payment-info .info-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+#settlementApprovalModal .payment-info .info-row.highlight {
+  padding: 16px 20px;
+  background: linear-gradient(135deg, #e7f3ff 0%, #f0f7ff 100%);
+  border-radius: 10px;
+  border: 2px solid #2c5aa0;
+  margin-top: 12px;
+}
+
+#settlementApprovalModal .payment-info .label {
+  font-size: 14px;
+  color: #6c757d;
+  font-weight: 500;
+  min-width: 120px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+#settlementApprovalModal .payment-info .value {
+  font-size: 15px;
+  font-weight: 600;
+  color: #212529;
+  text-align: right;
+  flex: 1;
+  padding-left: 20px;
+  word-break: keep-all;
+}
+
+#settlementApprovalModal .payment-info .value.primary {
+  font-size: 22px;
+  font-weight: 700;
+  color: #2c5aa0;
+}
+
+/* 반응형 */
+@media (max-width: 1200px) {
+  .search-toolbar .view-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-toolbar .sort-options,
+  .search-toolbar .date-filter,
+  .search-toolbar .status-filter,
+  .search-toolbar .user-search {
+    width: 100%;
+    max-width: none;
+  }
+
+  .search-toolbar .filter-actions {
+    width: 100%;
+  }
+
+  .search-toolbar .filter-actions button {
+    flex: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-main-content {
+    padding: 16px;
+  }
+
+  .detail-grid,
+  .settlement-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #settlementApprovalModal .payment-info .label {
+    min-width: 95px;
+    font-size: 13px;
+  }
+
+  #settlementApprovalModal .payment-info .value {
+    font-size: 14px;
+    padding-left: 12px;
+  }
+
+  #settlementApprovalModal .payment-info .value.primary {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  #settlementApprovalModal .payment-info .label {
+    min-width: 85px;
+    font-size: 12px;
+  }
+
+  #settlementApprovalModal .payment-info .value {
+    font-size: 13px;
+    padding-left: 10px;
+  }
+
+  #settlementApprovalModal .payment-info .value.primary {
+    font-size: 18px;
+  }
+}
+
+/* ========================================
+   3단계 아코디언 스타일 (날짜 → 유저 → 상품)
+======================================== */
+
+/* 1단계: 날짜별 아코디언 */
+.daily-row-wrapper {
+  background: #fff;
+  border: 2px solid #dee2e6;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  overflow: hidden;
+  transition: all 0.2s;
+}
+
+.daily-row-wrapper:hover {
+  border-color: #adb5bd;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.daily-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 20px;
+  background: #fff;
+  border-bottom: 2px solid #e9ecef;
+  cursor: pointer;
+  user-select: none;
+}
+
+.daily-header:hover {
+  background: #f8f9fa;
+}
+
+.daily-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 20px;
+  flex: 1;
+}
+
+.daily-summary .summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.daily-summary .summary-item.main-date {
+  grid-column: span 1;
+}
+
+.daily-summary .summary-item .label {
+  font-size: 11px;
+  color: #6c757d;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.daily-summary .summary-item .value {
+  font-size: 16px;
+  color: #212529;
+  font-weight: 700;
+}
+
+/* 유저 컨테이너 */
+.users-container {
+  background: #f8f9fa;
+  padding: 16px;
+  max-height: 5000px;
+  opacity: 1;
+  transition: all 0.3s ease;
+}
+
+.users-container.hidden {
+  max-height: 0;
+  opacity: 0;
+  padding: 0 16px;
+  overflow: hidden;
+}
+
+/* 2단계: 유저별 아코디언 */
+.user-row-wrapper {
+  background: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  transition: all 0.2s;
+  margin-left: 20px;
+}
+
+.user-row-wrapper:hover {
+  border-color: #adb5bd;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.user-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  background: #fff;
+  cursor: pointer;
+  user-select: none;
+}
+
+.user-header:hover {
+  background: #f8f9fa;
+}
+
+.user-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 14px;
+  flex: 1;
+}
+
+.user-summary .summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.user-summary .summary-item .label {
+  font-size: 10px;
+  color: #6c757d;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.user-summary .summary-item .value {
+  font-size: 13px;
+  color: #212529;
+  font-weight: 600;
+}
+
+/* 상품 컨테이너 */
+.items-container {
+  border-top: 1px solid #e9ecef;
+  background: #f8f9fa;
+  padding: 16px;
+  max-height: 3000px;
+  opacity: 1;
+  transition: all 0.3s ease;
+}
+
+.items-container.hidden {
+  max-height: 0;
+  opacity: 0;
+  padding: 0 16px;
+  overflow: hidden;
+}
+
+/* 3단계: 상품 목록 */
+.items-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-left: 20px;
+}
+
+/* 토글 버튼 */
+.toggle-btn {
+  background: none;
+  border: none;
+  padding: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+  margin-left: 16px;
+}
+
+.daily-header .toggle-btn {
+  color: #495057;
+}
+
+.daily-header .toggle-btn:hover {
+  color: #212529;
+  transform: scale(1.15);
+}
+
+.user-header .toggle-btn {
+  color: #6c757d;
+}
+
+.user-header .toggle-btn:hover {
+  color: #495057;
+  transform: scale(1.1);
+}
+
+.toggle-btn i {
+  font-size: 18px;
+  transition: transform 0.3s;
+}
+
+.toggle-btn.open i {
+  transform: rotate(180deg);
+}
+
+/* 공통 스타일 */
+.summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.summary-item .label {
+  font-size: 11px;
+  color: #666;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.summary-item .value {
+  font-size: 14px;
+  color: #333;
+  font-weight: 600;
+}
+
+.detail-section {
+  background: #fff;
+  padding: 16px;
+  border-radius: 6px;
+  border: 1px solid #e0e0e0;
+}
+
+.detail-section h4 {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 14px;
+  color: #333;
+  border-bottom: 2px solid #007bff;
+  padding-bottom: 8px;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.detail-item .label {
+  font-size: 12px;
+  color: #666;
+  font-weight: 500;
+}
+
+.detail-item .value {
+  font-size: 14px;
+  color: #333;
+  font-weight: 600;
+}
+
+/* 상품 목록 테이블 */
+.table-responsive {
+  overflow-x: auto;
+  margin-top: 12px;
+}
+
+.detail-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+.detail-table th {
+  background: #f8f9fa;
+  padding: 10px 12px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  color: #333;
+  border-bottom: 2px solid #dee2e6;
+}
+
+.detail-table td {
+  padding: 12px;
+  border-bottom: 1px solid #e9ecef;
+  font-size: 13px;
+  color: #555;
+}
+
+.detail-table tr:hover {
+  background: #f8f9fa;
+}
+
+.detail-table .text-right {
+  text-align: right;
+}
+
+.detail-table .text-center {
+  text-align: center;
+}
+
+/* 정산 정보 그리드 */
+.settlement-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.settlement-detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  background: #f8f9fa;
+  border-radius: 6px;
+}
+
+.settlement-detail-item.highlight {
+  background: #fff3cd;
+  border: 1px solid #ffc107;
+}
+
+.settlement-detail-item .label {
+  font-size: 12px;
+  color: #666;
+  font-weight: 500;
+}
+
+.settlement-detail-item .value {
+  font-size: 16px;
+  color: #333;
+  font-weight: 700;
+}
+
+/* 액션 버튼 */
+.detail-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+  background: #fff;
+  border-radius: 6px;
+  border: 1px solid #e0e0e0;
+}
+
+.detail-actions .btn-approve {
+  padding: 12px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s;
+}
+
+.detail-actions .btn-approve:hover {
+  background: #0056b3;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 123, 255, 0.3);
+}
+
+.detail-actions .action-note {
+  font-size: 12px;
+  color: #666;
+  text-align: center;
+  margin: 0;
+}
+
+.status-completed {
+  color: #28a745;
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-completed i {
+  font-size: 20px;
+}
+
+/* 로딩 및 에러 메시지 */
+.loading-msg,
+.error-msg {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+  font-size: 14px;
+}
+
+.error-msg {
+  color: #dc3545;
+}
+
+/* 정산 상태 배지 */
+.status-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.status-badge.status-unpaid {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.status-badge.status-pending {
+  background: #d1ecf1;
+  color: #0c5460;
+}
+
+.status-badge.status-paid {
+  background: #d4edda;
+  color: #155724;
+}
+
+/* 위험 색상 */
+.text-danger {
+  color: #dc3545 !important;
+}
+
+.text-primary {
+  color: #0071e3 !important;
+  font-weight: 600;
+}
+
+/* 배지 스타일 */
+.badge {
+  display: inline-block;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 4px;
+  background: #e9ecef;
+  color: #495057;
+  margin-right: 4px;
+}
+
+.badge-success {
+  background: #d4edda;
+  color: #155724;
+}
+
+/* 반응형 */
+@media (max-width: 768px) {
+  .settlement-summary {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .settlement-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+}

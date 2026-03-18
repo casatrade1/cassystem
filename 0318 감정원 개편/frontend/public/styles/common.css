@@ -1,0 +1,861 @@
+/* common.css */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css");
+
+/* CSS Variables */
+:root {
+  --primary-color: #003087; /* 파란색 - 메인 컬러 */
+  --primary-hover: #001f5c;
+  --secondary-color: #f8f9fa;
+  --accent-color: #ffd700; /* 노란색 - 즐겨찾기 */
+  --success-color: #28a745; /* 녹색 - 직접경매 */
+  --error-color: #dc3545; /* 빨간색 - 시간 임박 */
+  --text-primary: #333;
+  --text-secondary: #666;
+  --border-color: #ddd;
+  --background-light: #fff;
+  --background-dark: #f5f5f5;
+
+  --blue-dark: #003087; /* 짙은 파란색 - 현장경매 배경 */
+  --green-dark: #006633; /* 짙은 녹색 - 직접경매 배경 */
+  --orange-dark: #cc5500; /* 짙은 오렌지 - 바로구매 배경 */
+
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+
+  --border-radius-sm: 0.25rem;
+  --border-radius-md: 0.5rem;
+  --border-radius-lg: 1rem;
+  --border-radius-circle: 50%;
+
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+
+  --transition-fast: 0.2s;
+  --transition-normal: 0.3s;
+
+  --header-height: 60px;
+  --modal-width: 90%;
+  --modal-max-width: 1200px;
+
+  --font-primary:
+    "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, Roboto,
+    "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR",
+    "Malgun Gothic", sans-serif;
+
+  /* ⭐ Z-INDEX 계층 구조 (간단한 관리) */
+  --z-base: 1;
+  --z-content: 10;
+  --z-header: 1000;
+  --z-dropdown: 1050;
+  --z-mobile-menu: 1100;
+  --z-modal: 2000;
+  --z-tooltip: 10000;
+}
+
+/* Reset & Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-primary);
+  line-height: 1.5;
+  color: var(--text-primary);
+  background-color: var(--background-dark);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Layout */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--spacing-md);
+  width: 100%;
+}
+
+/* Common Button Styles */
+button,
+.btn {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  text-align: center;
+}
+
+button:hover:not(:disabled),
+.btn:hover:not(:disabled) {
+  background-color: var(--primary-hover);
+}
+
+button:disabled,
+.btn:disabled {
+  background-color: var(--border-color);
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Button Variants */
+.btn-secondary {
+  background-color: #6c757d;
+}
+
+.btn-secondary:hover {
+  background-color: #5a6268;
+}
+
+.btn-danger {
+  background-color: var(--error-color);
+}
+
+.btn-danger:hover {
+  background-color: #c82333;
+}
+
+.btn-success {
+  background-color: var(--success-color);
+}
+
+.btn-success:hover {
+  background-color: #218838;
+}
+
+.btn-warning {
+  background-color: #ffc107;
+  color: #212529;
+}
+
+.btn-warning:hover {
+  background-color: #e0a800;
+}
+
+.btn-sm {
+  padding: 4px 8px;
+  font-size: 12px;
+  min-height: 32px;
+}
+
+/* Common Modal Base Styles */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: var(--z-modal);
+  overflow: hidden;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background-color: var(--background-light);
+  margin: 2% auto;
+  width: var(--modal-width);
+  max-width: var(--modal-max-width);
+  height: 90%;
+  border-radius: var(--border-radius-md);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+.modal-header {
+  padding: var(--spacing-md);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  position: relative;
+  gap: var(--spacing-md);
+}
+
+.modal-item-id {
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-weight: 400;
+  opacity: 0.6;
+  user-select: all;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  margin-left: auto;
+  padding-right: 40px;
+}
+
+.modal-body {
+  flex: 1;
+  padding: var(--spacing-md);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.close {
+  position: absolute;
+  right: var(--spacing-md);
+  top: var(--spacing-md);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+  padding: var(--spacing-xs);
+  cursor: pointer;
+  color: var(--text-secondary);
+  background: none;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color var(--transition-fast);
+  min-height: unset;
+}
+
+.close:hover {
+  color: var(--text-primary);
+  background: none;
+}
+
+/* Login Required Modal Styles */
+.login-required-modal {
+  max-width: 500px;
+  height: auto;
+  margin: 5% auto;
+}
+
+.login-required-modal .modal-body {
+  text-align: center;
+  padding: var(--spacing-lg);
+}
+
+.login-required-modal .modal-body p {
+  margin-bottom: var(--spacing-lg);
+  font-size: var(--font-size-md);
+  color: var(--text-secondary);
+}
+
+.login-required-actions {
+  display: flex;
+  gap: var(--spacing-sm);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.login-required-actions .btn {
+  min-width: 100px;
+  padding: var(--spacing-sm) var(--spacing-md);
+}
+
+/* Common Form Elements */
+input[type="text"],
+input[type="password"],
+input[type="search"],
+input[type="number"],
+input[type="time"] {
+  padding: var(--spacing-sm);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-md);
+  min-height: 32px;
+  width: 100%;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="search"]:focus,
+input[type="number"]:focus,
+input[type="time"]:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px rgba(0, 48, 135, 0.1);
+}
+
+/* Dropdown Styles */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: var(--background-light);
+  min-width: 180px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  z-index: var(--z-dropdown);
+  border-radius: var(--border-radius-sm);
+  overflow: hidden;
+}
+
+.dropdown-content.active {
+  display: block;
+}
+
+.dropdown-content a {
+  color: var(--text-primary);
+  padding: var(--spacing-md);
+  text-decoration: none;
+  display: block;
+  transition: background-color var(--transition-fast);
+  font-size: var(--font-size-sm);
+}
+
+.dropdown-content a:hover {
+  background-color: var(--background-dark);
+}
+
+/* Scrollbar Styles */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background-light);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--primary-color);
+  border-radius: 4px;
+  border: 2px solid var(--background-light);
+}
+
+/* 상태 관리 클래스들 */
+.hidden {
+  display: none !important;
+}
+
+.show {
+  display: block !important;
+}
+
+.show-flex {
+  display: flex !important;
+}
+
+.show-inline-block {
+  display: inline-block !important;
+}
+
+/* 스크롤 방지 */
+.no-scroll {
+  overflow: hidden !important;
+}
+
+/* 로딩 상태 */
+.loading-visible {
+  display: block !important;
+}
+
+.loading-hidden {
+  display: none !important;
+}
+
+/* 모바일 메뉴 상태 */
+.mobile-menu-active {
+  display: flex !important;
+  position: fixed;
+  top: var(--header-height);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  background-color: var(--blue-dark);
+  z-index: var(--z-dropdown);
+  flex-direction: column;
+  padding: 20px;
+  overflow-y: auto;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 모바일 필터 상태 */
+.filter-active {
+  transform: translateX(0) !important;
+}
+
+.filter-backdrop-visible {
+  display: block !important;
+}
+
+/* 인증 버튼 상태 */
+.auth-authenticated .auth-signin {
+  display: none !important;
+}
+
+.auth-authenticated .auth-signout {
+  display: inline-block !important;
+}
+
+.auth-unauthenticated .auth-signin {
+  display: inline-block !important;
+}
+
+.auth-unauthenticated .auth-signout {
+  display: none !important;
+}
+
+/* 비로그인 시에만 표시 */
+.auth-authenticated .auth-unauthenticated {
+  display: none !important;
+}
+
+/* 공지사항 상태 */
+.notice-visible {
+  display: block !important;
+}
+
+.notice-hidden {
+  display: none !important;
+}
+
+/* 모달 상태 */
+.modal-show {
+  display: flex !important;
+}
+
+.modal-hide {
+  display: none !important;
+}
+
+/* 로딩 메시지 */
+.loading-msg {
+  text-align: center;
+  padding: var(--spacing-lg);
+  font-size: var(--font-size-lg);
+  color: var(--text-secondary);
+}
+
+/* 모바일 필터 백드롭 */
+.filter-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: var(--z-dropdown);
+  display: none;
+  touch-action: none;
+}
+
+.filter-backdrop-visible {
+  display: block !important;
+}
+
+.filter-close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 1.5rem;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: var(--border-radius-circle);
+}
+
+.filters-header {
+  font-size: var(--font-size-lg);
+  font-weight: bold;
+  padding: var(--spacing-md);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.dropdown-container {
+  position: relative;
+}
+
+/* Responsive Design - 공통 요소 */
+@media (max-width: 1024px) {
+  .container {
+    max-width: 100%;
+  }
+
+  .modal-content {
+    width: 95%;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 6px; /* 80% of var(--spacing-sm) 8px */
+  }
+
+  .modal-content {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .modal-header {
+    padding: 6px; /* 80% of var(--spacing-sm) 8px */
+  }
+
+  .modal-body {
+    padding: 6px; /* 80% of var(--spacing-sm) 8px */
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 2px; /* 80% of var(--spacing-xs) 4px */
+  }
+}
+
+/* 스타옥션 전용 스타일 */
+.star-auction-container {
+  text-align: center;
+  padding: var(--spacing-md);
+}
+
+.star-auction-info {
+  margin-bottom: var(--spacing-md);
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.star-auction-button-container {
+  display: flex;
+  justify-content: center;
+}
+
+.star-auction-bid-button {
+  background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+  color: white;
+  border: none;
+  padding: var(--spacing-md) var(--spacing-xl);
+  border-radius: var(--border-radius-md);
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  box-shadow: 0 2px 8px rgba(255, 107, 107, 0.3);
+}
+
+.star-auction-bid-button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #ff5252, #ff7979);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 107, 107, 0.4);
+}
+
+.star-auction-bid-button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* 입찰 정보 툴팁 스타일 - timer-info-icon과 동일 */
+.bid-info-tooltip-trigger {
+  display: inline-flex;
+  align-items: center; /* 수직 가운데 정렬 */
+  margin-left: 2px; /* 간격 줄임 */
+  cursor: help;
+  color: #777;
+  font-size: 0.9em;
+  position: relative;
+  vertical-align: middle; /* 텍스트와 수직 정렬 */
+  line-height: 1;
+}
+
+.bid-info-tooltip-trigger i {
+  line-height: 1; /* 아이콘의 라인 높이 조정 */
+}
+
+.bid-info-tooltip-trigger:hover {
+  color: #007bff;
+}
+
+/* 툴팁이 잘리지 않도록 부모 컨테이너 설정 */
+.quick-bid-buttons {
+  position: relative;
+  overflow: visible;
+}
+
+.product-card {
+  overflow: visible;
+}
+
+.bid-input-container {
+  overflow: visible;
+}
+
+/* 스타옥션 버튼 스타일 통일 */
+.quick-bid-btn.star-auction-btn {
+  background: var(--primary-color);
+  color: white;
+  border: 1px solid var(--primary-color);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+}
+
+.quick-bid-btn.star-auction-btn:hover:not(:disabled) {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+.quick-bid-btn.star-auction-btn:disabled {
+  background: #ccc;
+  border-color: #ccc;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ================================================
+   BID COMPONENT - 전역 공통 스타일
+   ================================================ */
+
+/* Bid Input Group - Container */
+.bid-input-group {
+  display: flex;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  overflow: hidden;
+  height: 40px;
+}
+
+/* Bid Input - 입력 필드 */
+.bid-input {
+  flex: 1;
+  border: none;
+  padding: 0 var(--spacing-sm);
+  text-align: right;
+  font-size: var(--font-size-sm);
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.bid-input:focus {
+  outline: none;
+}
+
+.bid-input[readonly] {
+  background-color: #f5f5f5;
+  border: 2px solid #ddd;
+  color: #666;
+  cursor: not-allowed;
+}
+
+.bid-input[readonly]:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+/* Bid Value Display - 표시용 */
+.bid-value-display {
+  padding: 0 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-sm);
+  color: #666;
+  background-color: white;
+}
+
+/* Bid Currency - 통화 표시 */
+.bid-currency {
+  display: flex;
+  align-items: center;
+  background-color: #f5f5f5;
+  padding: 0 var(--spacing-sm);
+  font-size: var(--font-size-sm);
+  color: #666;
+}
+
+/* Bid Button - 입찰 버튼 */
+.bid-button {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  cursor: pointer;
+  height: 100%;
+  min-width: 60px;
+  padding: 0 var(--spacing-sm);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  box-sizing: border-box;
+}
+
+.bid-button:hover:not(:disabled) {
+  background-color: var(--primary-hover);
+}
+
+.bid-button.bid-button-direct-final {
+  background-color: #f57c00;
+}
+
+.bid-button.bid-button-direct-final:hover:not(:disabled) {
+  background-color: #ef6c00;
+}
+
+.bid-button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Quick Bid Buttons - 빠른 입찰 */
+.quick-bid-buttons {
+  display: flex;
+  gap: var(--spacing-xs);
+  margin-top: var(--spacing-sm);
+}
+
+.quick-bid-btn {
+  flex: 1;
+  padding: 6px 10px;
+  background-color: #e9ecef;
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.quick-bid-btn:hover:not(:disabled) {
+  background-color: #dee2e6;
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}
+
+.quick-bid-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* 브랜드옥션, 스타옥션 quick-bid-buttons 정렬 */
+.quick-bid-buttons.brand-auction,
+.quick-bid-buttons.star-auction {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+}
+
+/* 최소금액 설정 버튼 스타일 */
+.quick-bid-btn.star-minimum-btn {
+  background: linear-gradient(135deg, #17a2b8, #138496);
+  border: none;
+  color: white;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.quick-bid-btn.star-minimum-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #138496, #117a8b);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(23, 162, 184, 0.3);
+}
+
+.quick-bid-btn.star-minimum-btn.success {
+  background: linear-gradient(135deg, #28a745, #20c997);
+  animation: pulse 0.6s ease-in-out;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* ================================================
+   END BID COMPONENT
+   ================================================ */
+
+/* ================================================
+   RESPONSIVE - BID COMPONENT
+   ================================================ */
+
+/* 768px: 태블릿 */
+@media (max-width: 768px) {
+  .bid-input-group {
+    height: 32px;
+  }
+}
+
+/* 576px: 모바일 가로 */
+@media (max-width: 576px) {
+  .bid-input,
+  .bid-currency,
+  .bid-button {
+    font-size: 10px;
+  }
+
+  .bid-currency {
+    padding: 0 5px;
+  }
+
+  .bid-button {
+    padding: 0 6px;
+  }
+
+  .quick-bid-buttons {
+    gap: 2px;
+  }
+
+  .quick-bid-btn {
+    padding: 3px;
+    font-size: 10px;
+  }
+}
+
+/* 480px: 모바일 세로 */
+@media (max-width: 480px) {
+  .bid-input-group {
+    height: 32px;
+  }
+
+  .bid-input,
+  .bid-button {
+    font-size: 12px;
+  }
+
+  .bid-button {
+    font-size: 11px;
+  }
+}
